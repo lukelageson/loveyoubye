@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoveYouBye Rally Team</title>
+<meta name="claude:search" content="A proof-of-concept website for the LoveYouBye team entering the Mongol Rally, a charity drive from Germany to Mongolia in a small car. A sketch shows the three crew riding in and on the car; visitors sponsor a logo spot on the car, follow the route on a hand-drawn map with a pinned check-in note, donate to the National Bleeding Disorders Foundation, or buy the team supplies such as fuel and snacks from a grid of cards that open into detail, with thank-you perk tiers. Styled like an explorer's sketchbook log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a team's adventure site, cheerful, a bit daft
+   IDEA an explorer's log book: ruled paper, ink sketches, taped notes, a hand-drawn map
+   PICTURE a pencil panorama of the car crossing the steppe; later a sketched map of the route
+   COLOUR aged paper, sepia ink, red pencil for the route and buttons, blue ink for water, ochre wash
+   TYPE Caveat (handwritten headings) + Patrick Hand (neat print hand)
+   LAYOUT title and taped stats note across the top, panorama full width beneath; phone stacks title, note, sketch */
+:root{color-scheme:light;--paper:#f2e7c9;--paper2:#ebddb8;--ink:#2e2216;--pencil:#5f5444;--red:#b3262d;--blue:#2c5d8f;--wash:#e3bd62;--line:rgba(46,34,22,.3);--tape:rgba(236,214,150,.78)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:18px/1.55 "Patrick Hand","Comic Sans MS",cursive;overflow-x:clip;background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 85% 20%,rgba(160,110,40,.12),transparent 40%),radial-gradient(ellipse at 10% 75%,rgba(160,110,40,.1),transparent 35%),repeating-linear-gradient(transparent 0 33px,rgba(44,93,143,.11) 33px 34px)}
+h1,h2,h3{font-family:Caveat,"Segoe Print",cursive;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(42px,5.4vw,60px);display:inline-block;padding-bottom:6px;margin-bottom:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q60 2 120 7 T220 6 T298 5' stroke='%23b3262d' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 12px no-repeat}
+h3{font-size:32px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--pencil);font-size:19px}
+.sketch{border:2px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px}
+.taped{position:relative;background:#faf3df;box-shadow:2px 3px 0 rgba(46,34,22,.12)}
+.taped::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:var(--tape);transform:rotate(-3deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:2.5px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;background:var(--red);color:#fdf6e3;font:700 26px/1 Caveat,cursive;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:rotate(-1.5deg) scale(1.03)}
+.btn.alt{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px dashed var(--red);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.post{transition:none}}
+nav{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+nav ul{display:flex;gap:2px 20px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;padding:8px 0;display:inline-block}
+nav ul a:hover{color:var(--red);text-decoration:underline wavy}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px clamp(24px,5vw,72px);align-items:center}
+.top h1{font-size:clamp(56px,7vw,100px);line-height:.95;transform:rotate(-2deg);transform-origin:left}
+.top h1 span{color:var(--red)}
+.top p{font-size:21px;margin:16px 0 22px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.note{padding:26px 24px 18px;transform:rotate(1.5deg)}
+.note h3{font-size:28px;margin-bottom:6px}
+.note dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;align-items:baseline}
+.note dt{font:700 clamp(36px,4vw,46px)/1.1 Caveat,cursive;color:var(--red);white-space:nowrap;text-align:right}
+.note dd{margin:0;color:var(--pencil)}
+.scene{display:block;width:100%;height:clamp(300px,40vw,480px);margin-top:8px}
+.scene text{font:700 36px Caveat,cursive;fill:var(--ink);paint-order:stroke;stroke:#f2e7c9;stroke-width:6px;stroke-linejoin:round}
+.ink{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke-width:1.3}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:24px}
+.mate{border-top:2px solid var(--ink);padding-top:10px}
+.role{color:var(--red);font:700 24px/1.1 Caveat,cursive;margin:2px 0 6px}
+.mate p{color:var(--pencil)}
+.cargrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.carfig{width:100%;height:auto;display:block}
+.slot{fill:var(--red);fill-opacity:0;stroke:var(--red);stroke-width:2.5;stroke-dasharray:7 6;cursor:pointer;transition:fill-opacity .2s}
+.slot:hover{fill-opacity:.15}
+.slot.on{fill-opacity:.3;stroke-dasharray:none;stroke-width:3.5}
+.pin circle{fill:var(--paper);stroke:var(--ink);stroke-width:2}.pin text{fill:var(--ink);font:700 24px Caveat,cursive;text-anchor:middle}
+.specs{width:100%;border-collapse:collapse;margin-top:16px}
+.specs th{text-align:left;font-weight:400;color:var(--pencil);padding:6px 14px 6px 0;border-bottom:1.5px dashed var(--line);width:38%;vertical-align:top}
+.specs td{padding:6px 0;border-bottom:1.5px dashed var(--line)}
+.tiers{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.tier{width:100%;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;text-align:left;padding:12px 16px;border:2px solid var(--line);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;background:rgba(250,243,223,.7);color:var(--ink);font:inherit;cursor:pointer;min-height:58px}
+.tier:hover{border-color:var(--ink)}
+.tier[aria-pressed=true]{border-color:var(--red);border-width:2.5px;background:#fbefd8}
+.tier .n{width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 22px Caveat,cursive}
+.tier small{display:block;color:var(--pencil);font-size:16px}
+.tier .pr{font:700 30px Caveat,cursive;white-space:nowrap}
+.taken{font-size:16px;color:var(--blue)}
+.mapwrap{overflow-x:auto;margin-top:20px;padding:8px;background:rgba(250,243,223,.6)}
+.mapwrap svg{display:block;width:100%;min-width:720px;height:auto}
+.mapwrap text{font-family:Caveat,cursive;paint-order:stroke;stroke:#f6edd5;stroke-width:5px;stroke-linejoin:round}
+.hint{font-size:15px;color:var(--pencil);margin-top:8px}
+.mapbox{position:relative;margin-top:20px}
+.mapwrap{margin-top:0}
+.checkin{padding:24px 22px 18px;transform:rotate(-1.5deg);margin:26px 0 0;max-width:420px;box-shadow:3px 5px 0 rgba(46,34,22,.18)}
+@media(min-width:1100px){.checkin{position:absolute;right:3%;bottom:5%;width:min(300px,28%);margin:0}}
+.checkin b{font-size:34px}
+.checkin b{display:block;font:700 40px/1.1 Caveat,cursive;color:var(--red)}
+.checkin p{margin:6px 0 0;color:var(--pencil)}
+.support{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.give{align-self:end}
+.raised{font:700 clamp(68px,9vw,104px)/1 Caveat,cursive;color:var(--red)}
+.meter{height:34px;border:2.5px solid var(--ink);border-radius:30px 8px 26px 8px/8px 26px 8px 30px;overflow:hidden;margin:12px 0 8px;background:rgba(250,243,223,.7)}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(-50deg,var(--red) 0 3px,transparent 3px 9px);border-right:2.5px solid var(--red)}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:40px 28px;margin-top:28px}
+.post{background:#faf3df;padding:12px 12px 18px;box-shadow:2px 3px 0 rgba(46,34,22,.14);position:relative;transition:transform .2s}
+.post:nth-child(1){transform:rotate(-1.5deg)}.post:nth-child(2){transform:rotate(1deg)}.post:nth-child(3){transform:rotate(-.5deg)}
+.post:hover{transform:rotate(0) scale(1.02)}
+.post::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:var(--tape);transform:rotate(2deg)}
+.post svg{display:block;width:100%;height:150px;background:#efe4c6;border:1.5px solid var(--line)}
+.post time{display:block;margin-top:12px;color:var(--red);font:700 22px Caveat,cursive}
+.post h3{margin:2px 0 6px}
+.post p{color:var(--pencil);margin:0}
+footer{border-top:2px solid var(--ink)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:24px}
+footer h3{font-size:30px;margin-bottom:4px}
+footer p{margin:0 0 4px;color:var(--pencil)}
+dialog{border:2.5px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;background:#faf3df;color:var(--ink);max-width:min(440px,92vw);padding:28px;font:inherit}
+dialog::backdrop{background:rgb(46 34 22 / .45)}
+dialog h3{margin-bottom:10px}
+.perks{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.perks li{padding:12px 14px;border:2px dashed var(--line);border-radius:14px 200px 14px 180px/180px 14px 200px 14px;background:rgba(250,243,223,.6);line-height:1.3}
+.perks b{display:block;font:700 26px/1.1 Caveat,cursive;color:var(--red)}
+.perks span{color:var(--pencil);font-size:16px}
+.perks em{font-style:normal;font:700 22px Caveat,cursive;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;padding:12px 14px 14px;background:#faf3df;border:2px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:2px 3px 0 rgba(46,34,22,.14);transition:transform .15s}
+.card:nth-child(odd){transform:rotate(-.7deg)}.card:nth-child(even){transform:rotate(.6deg)}
+.card:hover{transform:rotate(0) scale(1.03)}
+.card svg{width:100%;height:auto;aspect-ratio:4/3;display:block}
+.card .nm{font:700 26px/1.05 Caveat,cursive;margin-top:4px}
+.card .pr{font:700 30px/1.1 Caveat,cursive;color:var(--red);white-space:nowrap}
+.card small{color:var(--pencil);font-size:15px}
+.card .tag{margin-top:6px;font-size:15px;color:var(--blue)}
+.mini{height:10px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin:6px 0 2px}
+.mini i,.big i{display:block;height:100%;background:repeating-linear-gradient(-50deg,var(--red) 0 2px,transparent 2px 6px)}
+.card.full svg{opacity:.5}
+.stamp{position:absolute;top:22px;right:8px;transform:rotate(12deg);border:3px solid var(--red);color:var(--red);font:700 22px/1.1 Caveat,cursive;padding:2px 10px;border-radius:6px;background:rgba(250,243,223,.88)}
+#itemDlg{max-width:min(780px,94vw);width:100%;padding:24px 26px;border-radius:20px 8px 18px 10px/10px 18px 8px 20px}
+.dx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.dx svg{width:100%;height:auto;aspect-ratio:4/3;background:#efe4c6;border:1.5px solid var(--line)}
+.dx h3{font-size:40px;padding-right:40px}
+.dx .pr{font:700 36px Caveat,cursive;color:var(--red)}
+.big{height:16px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin:4px 0}
+.qty{display:flex;align-items:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.qty button{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:transparent;font:700 26px/1 Caveat,cursive;color:var(--ink);cursor:pointer}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty output{font:700 34px Caveat,cursive;min-width:1.6em;text-align:center}
+.qty .tot{margin-left:auto;font:700 34px Caveat,cursive;white-space:nowrap}
+.plist{list-style:none;margin:10px 0;padding:0}
+.plist li{padding:4px 0 4px 30px;position:relative;color:var(--pencil);line-height:1.3}
+.plist li::before{content:"";position:absolute;left:2px;top:7px;width:16px;height:16px;border:2px solid var(--line);border-radius:4px}
+.plist li.on{color:var(--ink)}
+.plist li.on::before{border-color:var(--red);content:"¹3";color:var(--red);font:700 20px/14px Caveat,cursive;text-align:center}
+.next{font-size:16px;color:var(--blue);margin:0 0 12px}
+.x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:transparent;font:700 34px/1 Caveat,cursive;color:var(--ink);cursor:pointer}
+.navs{display:flex;justify-content:space-between;gap:10px;margin-top:16px;border-top:1.5px dashed var(--line);padding-top:12px}
+.navs button{background:transparent;border:0;font:700 22px Caveat,cursive;color:var(--ink);cursor:pointer;min-height:44px}
+.msg{color:var(--blue);margin:10px 0 0;min-height:1.5em}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.dx{grid-template-columns:minmax(0,1fr)}.dx svg{max-height:200px}.grid{gap:16px}.card .nm{font-size:23px}}
+@media(max-width:860px){.top,.cargrid,.support,.crew{grid-template-columns:minmax(0,1fr)}.note{max-width:420px}}
+@media(max-width:600px){.top p{font-size:19px}}
+/* Tighter spacing and smaller supply cards */
+.band{padding-block:clamp(22px,3.2vw,44px)}
+h2{font-size:clamp(36px,4.4vw,52px);margin-bottom:.2em}
+.lede{margin-bottom:.6em}
+.scene{height:clamp(220px,32vw,400px)}
+.crew{gap:20px 28px;margin-top:12px}
+.mate summary{list-style:none;cursor:default}
+.mate summary::-webkit-details-marker{display:none}
+.mate p{margin:0}
+.scene text[data-m]{cursor:pointer}
+.grid{gap:16px;margin-top:20px}
+.card{padding:8px 12px 10px}
+.card svg{height:84px;aspect-ratio:auto}
+.card .nm{font-size:22px}
+.card .pr{font-size:24px}
+.card small,.card .tag{font-size:14px}
+.card .tag{margin-top:2px}
+.stamp{top:10px;font-size:19px}
+.perks{margin-top:14px;gap:10px}
+.perks li{padding:8px 12px}
+.raised{font-size:clamp(56px,7vw,88px)}
+.post svg{height:120px}
+.posts{margin-top:20px}
+.charity{font-size:17px}
+.charity b{color:var(--ink)}
+@media(max-width:600px){
+body{font-size:16px;line-height:1.5}
+.band{padding-block:20px}
+h2{font-size:34px}
+h3{font-size:25px}
+.lede{font-size:16px}
+.top{gap:18px}
+.top h1{font-size:52px}
+.top p{font-size:17px;margin:10px 0 14px}
+.ctas{gap:8px}
+.btn{min-height:44px;padding:0 14px;font-size:21px}
+.note{padding:18px 14px 12px;max-width:none}
+.note h3{font-size:23px}
+.note dl{grid-template-columns:auto 1fr auto 1fr;gap:2px 8px}
+.note dt{font-size:28px}
+.note dd{font-size:14px;line-height:1.2}
+.scene{height:210px;margin-top:0}
+.crew{gap:0;margin-top:4px}
+.mate{padding:8px 0}
+.mate summary{cursor:pointer;display:flex;align-items:baseline;gap:10px;min-height:44px;align-items:center}
+.mate summary::after{content:"+";margin-left:auto;font:700 26px/1 Caveat,cursive}
+.mate[open] summary::after{content:"−"}
+.mate h3{font-size:25px}
+.mate .role{font-size:19px;margin:0}
+.mate p{font-size:15px;padding-bottom:4px}
+.carfig{margin-top:-6px}
+.specs{font-size:15px;margin-top:8px}
+.specs th,.specs td{padding-block:4px}
+.tiers{gap:8px;margin-top:8px}
+.tier{padding:8px 12px;min-height:48px;grid-template-columns:30px 1fr auto;gap:10px}
+.tier .n{width:28px;height:28px;font-size:18px}
+.tier small{font-size:14px}
+.tier .pr{font-size:24px}
+.mapbox{margin-top:12px}
+.mapwrap{padding:4px}
+.mapwrap svg{min-width:560px}
+.checkin{padding:16px 14px 12px;margin-top:16px}
+.checkin h3{font-size:23px}
+.checkin b{font-size:28px}
+.checkin p{font-size:15px}
+.support{gap:10px}
+.raised{font-size:56px}
+.meter{height:24px;margin:8px 0 6px}
+.perks li{padding:6px 10px}
+.perks b{font-size:21px}
+.perks em{font-size:18px}
+.perks span{font-size:13px}
+.grid{gap:10px;margin-top:14px}
+.card{padding:6px 8px 8px}
+.card svg{height:58px}
+.card .nm{font-size:19px}
+.card .pr{font-size:21px}
+.card small,.card .tag{font-size:13px}
+.mini{height:8px;margin:4px 0 0}
+.stamp{font-size:15px;padding:1px 6px;top:6px;right:4px;border-width:2px}
+.posts{gap:24px}
+.post svg{height:96px}
+.post time{font-size:19px;margin-top:8px}
+.post p{font-size:15px}
+footer .wrap{gap:12px}
+footer h3{font-size:24px}
+}
+.ph{display:none}
+@media(max-width:600px){.ph{display:inline}}
+@media(max-width:600px){
+nav .wrap{padding:4px 16px}
+nav ul{flex-wrap:nowrap;overflow-x:auto;gap:16px;font-size:16px;scrollbar-width:none}
+nav ul a{white-space:nowrap}
+.mate summary{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.mate summary h3{grid-column:1}
+.mate summary .role{grid-column:1;font-size:17px;line-height:1.15}
+.mate summary::after{grid-column:2;grid-row:1/span 2}
+.btn{font-size:20px;min-height:42px}
+.card .nm{font-size:18px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#2e2216" stroke-width="1" opacity=".45"/></pattern>
+  <pattern id="water" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><line x1="0" y1="0" x2="0" y2="9" stroke="#2c5d8f" stroke-width="1.2" opacity=".55"/></pattern>
+</svg>
+
+<nav aria-label="Main"><div class="wrap">
+  <ul><li><a href="#team">Team</a></li><li><a href="#car">Car</a></li><li><a href="#route">Map</a></li><li><a href="#support">Charity</a></li><li><a href="#supplies">Supplies</a></li><li><a href="#dispatches">Dispatches</a></li></ul>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Love<span>You</span>Bye</h1>
+      <p>Three friends, one tiny Peugeot 107, about 6,800 miles from Germany to Mongolia for the Mongol Rally.</p>
+      <div class="ctas"><button class="btn" data-donate type="button">Donate to the NBDF</button><a class="btn alt" href="#supplies">Buy us gas or snacks</a><a class="btn alt" href="#car">Put your logo on the car</a></div>
+    </div>
+    <div class="note taped">
+      <h3>Expedition notes</h3>
+      <dl>
+        <dt id="days">–</dt><dd>days until we leave</dd>
+        <dt>~6,800</dt><dd>miles of questionable road</dd>
+        <dt>13</dt><dd>countries, give or take</dd>
+        <dt id="statRaised">–</dt><dd>raised for the NBDF so far</dd>
+      </dl>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="team"><div class="wrap">
+  <h2>The crew</h2>
+  <p class="lede">Three people, three jobs, one very small car.<span class="ph"> Tap a name to read more.</span></p>
+  <svg class="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sketch of the crew in the car: Spencer sitting on the roof waving a flag, Luke driving in the front window, Rashad in the rear window reading a map">
+    <g filter="url(#rough)">
+      <path d="M0 380 Q300 368 600 376 T1200 370 V460 H0Z" fill="var(--wash)" opacity=".35"/>
+      <circle cx="1060" cy="80" r="38" class="ink"/><path d="M1060 28 V16 M1112 80 H1126 M1096 44 L1106 34 M1024 44 L1014 34 M1008 80 H994" class="ink thin"/>
+      <path d="M0 230 L90 170 L150 210 L230 140 L320 220 L380 190 L470 235" class="ink"/>
+      <path d="M90 170 L110 210 M230 140 L250 200 L240 225 M380 190 L395 225" class="ink thin"/>
+      <path d="M232 144 L260 172 L250 200 L226 158Z" fill="url(#hatch)"/>
+      <path d="M760 260 Q880 228 980 252 T1200 246" class="ink thin"/>
+      <path d="M0 380 Q300 368 600 376 T1200 370" class="ink"/>
+      <path d="M0 432 Q400 412 800 424 T1200 418" class="ink thin" stroke-dasharray="26 16"/>
+      <g transform="translate(1010 330)"><path d="M0 40 V18 Q32 -4 64 18 V40Z" class="ink" fill="#faf3df"/><path d="M26 40 V24 H38 V40" class="ink thin"/><path d="M4 30 H22 M42 30 H60" class="ink thin"/></g>
+      <g transform="translate(1095 344) scale(.7)"><path d="M0 40 V18 Q32 -4 64 18 V40Z" class="ink" fill="#faf3df"/><path d="M26 40 V24 H38 V40" class="ink thin"/></g>
+      <path d="M760 90 q8 -8 16 0 q8 -8 16 0 M830 130 q6 -6 12 0 q6 -6 12 0 M700 130 q5 -5 10 0 q5 -5 10 0" class="ink thin"/>
+      <path d="M330 330 q-30 -10 -60 0 q-25 -14 -55 0 M314 302 q-25 -6 -45 6 M322 362 q-30 6 -70 -2" class="ink thin" opacity=".7"/>
+      <g transform="translate(340 200)">
+        <rect x="80" y="0" width="180" height="22" rx="8" class="ink" fill="url(#hatch)"/>
+        <path d="M100 22 V28 M240 22 V28" class="ink"/>
+        <path d="M10 150 V70 Q12 30 50 26 H300 Q322 26 336 42 L392 86 L470 94 Q506 100 508 126 V150" class="ink" fill="rgba(227,189,98,.35)"/>
+        <path d="M40 86 Q42 44 64 40 H160 V86Z" class="ink" fill="#f6eed8"/>
+        <path d="M176 40 H294 Q312 40 324 54 L352 86 H176Z" class="ink" fill="#f6eed8"/>
+        <circle cx="100" cy="60" r="14" class="ink" fill="#faf3df"/>
+        <path d="M88 50 Q90 38 100 38 Q110 38 112 50" class="ink" fill="url(#hatch)"/><path d="M78 51 Q100 43 122 51" class="ink"/>
+        <path d="M95 59 h1 M105 59 h1" class="ink"/>
+        <path d="M70 72 L96 68 L104 72 L130 68 V86 L104 86 L96 84 L70 86Z" class="ink thin" fill="#faf3df"/>
+        <path d="M96 68 V84 M104 72 V86" class="ink thin"/><path d="M76 80 q8 -6 14 0 t16 -2 t18 -2" stroke="var(--red)" stroke-width="2" fill="none"/>
+        <circle cx="276" cy="60" r="14" class="ink" fill="#faf3df"/>
+        <path d="M262 56 Q264 44 276 44 Q288 44 290 56Z" class="ink" fill="rgba(179,38,45,.5)"/><path d="M288 54 H304" class="ink"/>
+        <path d="M273 60 h1 M283 60 h1 M272 66 q5 4 10 0" class="ink"/>
+        <path d="M254 86 Q258 74 276 74 Q294 74 298 86" class="ink" fill="#faf3df"/>
+        <ellipse cx="318" cy="74" rx="5" ry="12" class="ink thin"/><path d="M294 80 L314 74" class="ink thin"/>
+        <path d="M168 86 V140 M140 100 H156 M310 100 H328" class="ink thin"/>
+        <path d="M240 108 q-8 -10 -16 -2 q-6 8 16 22 q22 -14 16 -22 q-8 -8 -16 2" fill="var(--red)" opacity=".75"/>
+        <path d="M496 106 h10 v12 h-10 M10 92 h8 v18 h-8" class="ink thin"/>
+        <path d="M10 128 Q250 134 508 128" class="ink thin"/>
+        <circle cx="110" cy="150" r="38" class="ink" fill="#f6eed8"/><circle cx="110" cy="150" r="14" class="ink"/>
+        <circle cx="410" cy="150" r="38" class="ink" fill="#f6eed8"/><circle cx="410" cy="150" r="14" class="ink"/>
+        <path d="M90 130 L130 170 M130 130 L90 170 M390 130 L430 170 M430 130 L390 170" class="ink thin" opacity=".4"/>
+        <path d="M150 -2 Q148 -44 168 -50 Q188 -44 188 -2Z" class="ink" fill="#faf3df"/>
+        <path d="M162 -4 Q206 -8 244 -4 L258 24 M176 0 Q214 4 250 4 L270 26" class="ink"/>
+        <ellipse cx="262" cy="26" rx="9" ry="5" class="ink" fill="#2e2216"/><ellipse cx="274" cy="28" rx="9" ry="5" class="ink" fill="#2e2216"/>
+        <circle cx="168" cy="-66" r="16" class="ink" fill="#faf3df"/>
+        <path d="M156 -78 q6 -8 12 -2 q4 -8 10 0" class="ink thin"/>
+        <path d="M157 -69 h9 v5 h-9z M171 -69 h9 v5 h-9z" fill="#2e2216" stroke="#2e2216" stroke-width="1.5"/><path d="M166 -67 h5" class="ink thin"/>
+        <path d="M159 -58 q9 7 18 0" class="ink"/>
+        <path d="M152 -38 L130 -16 L118 -2" class="ink"/>
+        <path d="M184 -40 L206 -66 L214 -86" class="ink"/><circle cx="215" cy="-90" r="5" class="ink" fill="#faf3df"/>
+        <path d="M208 -70 L224 -158" class="ink"/>
+        <path d="M224 -158 Q248 -166 270 -156 Q262 -144 270 -132 Q248 -142 222 -134Z" class="ink thin" fill="rgba(179,38,45,.55)"/>
+        <path d="M244 -146 q-4 -5 -8 -1 q-3 4 8 11 q11 -7 8 -11 q-4 -4 -8 1" fill="#faf3df"/>
+      </g>
+    </g>
+    <path d="M440 120 Q470 118 488 128" class="ink thin"/>
+    <path d="M398 196 Q420 214 432 244" class="ink thin"/>
+    <path d="M756 196 Q700 210 642 250" class="ink thin"/>
+    <text x="400" y="122" text-anchor="middle" data-m="0">Spencer</text>
+    <text x="350" y="190" data-m="2">Rashad</text>
+    <text x="762" y="200" data-m="1">Luke</text>
+  </svg>
+  <div class="crew" id="crew"></div>
+</div></section>
+
+<section class="band" id="car"><div class="wrap">
+  <h2>Meet Gerald, and pick your spot</h2>
+  <p class="lede">Gerald is a 2009 Peugeot 107 with 92,000 miles on the clock. Sponsor a spot and your logo rides all the way to Mongolia, in every photo and every dispatch.</p>
+  <div class="cargrid">
+    <div>
+      <svg class="carfig" viewBox="0 0 640 300" role="img" aria-label="Sketch of the car with four numbered sponsor spots">
+        <g filter="url(#rough)">
+          <path d="M40 272 Q320 260 600 270" class="ink thin"/>
+          <path d="M60 236 H578 V250 H60Z" fill="url(#hatch)"/>
+          <rect x="280" y="50" width="210" height="32" rx="12" class="ink" fill="url(#hatch)"/>
+          <path d="M296 82 V94 M474 82 V94" class="ink"/>
+          <path d="M60 248 V196 Q62 168 104 162 L196 152 L266 104 Q280 92 300 92 H468 Q498 92 514 114 L560 172 Q578 188 578 214 V248" class="ink" fill="rgba(227,189,98,.35)"/>
+          <path d="M214 152 L278 108 H360 V152Z M372 108 H466 Q486 108 498 126 L516 152 H372Z" class="ink" fill="url(#hatch)"/>
+          <path d="M366 104 V232 M260 156 V232 M340 178 H358" class="ink"/>
+          <path d="M62 186 H78 V198 H62 M566 182 H578 V200 H566" class="ink thin"/>
+          <circle cx="170" cy="248" r="36" class="ink" fill="#f6edd5"/><circle cx="170" cy="248" r="14" class="ink"/>
+          <circle cx="476" cy="248" r="36" class="ink" fill="#f6edd5"/><circle cx="476" cy="248" r="14" class="ink"/>
+          <path d="M150 230 L190 266 M190 230 L150 266 M456 230 L496 266 M496 230 L456 266" class="ink thin" opacity=".4"/>
+        </g>
+        <rect class="slot" data-id="roof" x="284" y="54" width="202" height="24" rx="10"/>
+        <rect class="slot" data-id="bonnet" x="84" y="168" width="150" height="46" rx="8"/>
+        <rect class="slot" data-id="door" x="270" y="160" width="90" height="56" rx="6"/>
+        <rect class="slot" data-id="sticker" x="410" y="116" width="74" height="30" rx="5"/>
+        <g class="pin"><circle cx="385" cy="30" r="16"/><text x="385" y="38">1</text></g>
+        <g class="pin"><circle cx="159" cy="191" r="16"/><text x="159" y="199">2</text></g>
+        <g class="pin"><circle cx="315" cy="188" r="16"/><text x="315" y="196">3</text></g>
+        <g class="pin"><circle cx="447" cy="131" r="16"/><text x="447" y="139">4</text></g>
+      </svg>
+      <table class="specs"><tbody>
+        <tr><th>Engine</th><td>1.0 litre, 3 cylinders, 68 hp</td></tr>
+        <tr><th>Bought for</th><td>$800 from a retired teacher</td></tr>
+        <tr><th>Upgrades</th><td>Sump guard, roof box, two spare tires, a lot of duct tape</td></tr>
+        <tr><th>Known issues</th><td>Passenger window only goes down</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3>Sponsor spots</h3>
+      <ul class="tiers" id="tiers"></ul>
+      <p class="hint">Every sponsor also gets a thank-you postcard from Mongolia. Email us to claim a spot.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="route"><div class="wrap">
+  <h2>The route</h2>
+  <p class="lede">The plan, give or take visas, ferries and breakdowns. We'll mark our progress on the map as we check in from the road.</p>
+  <div class="mapbox">
+    <div class="mapwrap sketch"><svg id="map" viewBox="0 0 1000 640" role="img" aria-label="Hand-drawn map of the route from Berlin to Ulaanbaatar with 13 stops"></svg></div>
+    <div class="checkin taped">
+      <h3>Last check-in</h3>
+      <b id="ciWhere">–</b>
+      <p id="ciMeta"></p>
+      <p id="ciNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="support"><div class="wrap support">
+  <div>
+    <h2>Every mile for charity</h2>
+    <p class="lede">Every rally team raises money for charity. Ours is the <b>National Bleeding Disorders Foundation</b>, which supports people living with hemophilia, von Willebrand disease and other bleeding disorders. We pay the rally fees, the car and the visas ourselves, so every cent goes straight to the foundation.</p>
+  </div>
+  <div class="give">
+    <div class="raised" id="raised">–</div>
+    <div class="meter" role="progressbar" aria-label="Fundraising progress" id="meter"><i id="bar"></i></div>
+    <p><b id="pct"></b> of our $3,000 target.</p>
+    <button class="btn" data-donate type="button">Donate now</button>
+  </div>
+</div></section>
+
+<section class="band" id="supplies"><div class="wrap">
+  <h2>Fuel the expedition</h2>
+  <p class="lede">Separate from the charity, these buy things we'll actually use on the road. Pick something, and the more you chip in, the louder we say thanks.</p>
+  <ol class="perks" id="perks"></ol>
+  <div class="grid" id="grid"></div>
+  <p class="hint">Tap a card for details. Prices are estimates; anything extra goes into the shared gas kitty.</p>
+</div></section>
+
+<dialog id="itemDlg" aria-labelledby="dName">
+  <button class="x" type="button" id="dClose" aria-label="Close">×</button>
+  <div class="dx">
+    <svg id="dArt" viewBox="0 0 120 90" aria-hidden="true"></svg>
+    <div>
+      <h3 id="dName"></h3>
+      <div class="pr" id="dPrice"></div>
+      <p id="dDesc"></p>
+      <div class="big"><i id="dBar"></i></div>
+      <small id="dGot"></small>
+      <div class="qty"><button type="button" id="dMinus" aria-label="One fewer">−</button><output id="dQty" aria-live="polite">1</output><button type="button" id="dPlus" aria-label="One more">+</button><span class="tot" id="dTot"></span></div>
+      <b>Your thank-you</b>
+      <ul class="plist" id="dPerks"></ul>
+      <p class="next" id="dNext"></p>
+      <button class="btn" type="button" id="dBuy">Buy this for us</button>
+      <p class="msg" id="dMsg" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="navs"><button type="button" id="dPrev">← Previous</button><button type="button" id="dNextBtn">Next →</button></div>
+</dialog>
+
+<section class="band" id="dispatches"><div class="wrap">
+  <h2>Dispatches</h2>
+  <p class="lede">Short notes from the garage now, from the road later.</p>
+  <div class="posts" id="posts"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><h3>LoveYouBye</h3><p>Mongol Rally team, setting off July 2027.</p></div>
+  <div><h3>Get in touch</h3><p>hello@loveyoubye.example</p><p>Instagram @loveyoubye</p></div>
+  <div><h3>About this page</h3><p>A proof of concept. The car, figures, dates, donations, supplies and route are sample content.</p></div>
+</div></footer>
+
+<dialog id="dlg">
+  <h3>Donations open soon</h3>
+  <p>On the finished site this button goes to our fundraising page for the National Bleeding Disorders Foundation, so donations never pass through us.</p>
+  <form method="dialog"><button class="btn" type="submit">Got it</button></form>
+</dialog>
+
+<script>
+{
+/* Update this by hand after each check-in from the road: the stop number (0 = Berlin), the date and a short note. */
+const checkIn={stop:0,date:'',note:'Not on the road yet. Gerald is getting new tires and a lot of stickers.'};
+
+const crew=[
+  {name:'Spencer',role:'Team leader, on the roof',bio:'The charismatic one. Handles border guards, sponsors, journalists and anyone else who will listen.',icon:'star'},
+  {name:'Luke',role:'Mechanic, at the wheel',bio:'Keeps Gerald alive with spanners, cable ties and stubbornness. Will be found under the car.',icon:'wrench'},
+  {name:'Rashad',role:'Navigator and wilderness expert, in the back with the map',bio:'Knows which way is north without a phone, and where to camp when the road runs out.',icon:'compass'}
+];
+const icons={
+  star:'<path d="M70 22 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" class="ink thin" fill="rgba(227,189,98,.6)"/>',
+  wrench:'<path d="M66 30 l18 -18 M80 10 a7 7 0 1 0 8 8" class="ink"/>',
+  compass:'<circle cx="78" cy="24" r="12" class="ink thin"/><path d="M78 14 l4 10 -4 10 -4 -10z" class="ink thin" fill="var(--red)"/>'
+};
+const face=m=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#rough)"><circle cx="50" cy="52" r="44" class="ink" fill="rgba(227,189,98,.25)"/><circle cx="50" cy="42" r="15" class="ink" fill="#faf3df"/><path d="M22 86 Q26 62 50 60 Q74 62 78 86" class="ink" fill="#faf3df"/><path d="M44 42 h1 M55 42 h1 M45 49 q5 4 10 0" class="ink thin"/>${icons[m.icon]}</g></svg>`;
+
+const tiers=[
+  {id:'roof',n:1,name:'Roof box',d:'Biggest logo on the car, both sides',p:1000},
+  {id:'bonnet',n:2,name:'Bonnet',d:'Front and centre in every photo',p:650},
+  {id:'door',n:3,name:'Driver door',d:'Eye level at every border crossing',p:350,t:true},
+  {id:'sticker',n:4,name:'Rear window sticker',d:'Small, loyal, seen by everyone behind us',p:75}
+];
+/* [city, country, lon, lat, km from start, planned day, label dx, label dy, anchor] */
+const stops=[
+  ['Berlin','Germany',13.4,52.5,0,1,-12,-10,'end'],
+  ['Prague','Czechia',14.4,50.1,350,2,-12,20,'end'],
+  ['Budapest','Hungary',19,47.5,880,4,10,24,'start'],
+  ['Bucharest','Romania',26.1,44.4,1700,6,10,-12,'start'],
+  ['Istanbul','Türkiye',29,41,2350,8,-12,8,'end'],
+  ['Tbilisi','Georgia',44.8,41.7,4100,12,-6,-14,'end'],
+  ['Baku','Azerbaijan',49.9,40.4,4670,14,-12,22,'end'],
+  ['Aktau','Kazakhstan',51.2,43.6,4950,16,10,-12,'start'],
+  ['Samarkand','Uzbekistan',67,39.65,6350,20,0,28,'middle'],
+  ['Bishkek','Kyrgyzstan',74.6,42.9,7300,24,-10,-12,'end'],
+  ['Almaty','Kazakhstan',76.9,43.2,7550,25,8,26,'start'],
+  ['Barnaul','Russia',83.8,53.35,9100,29,0,-16,'middle'],
+  ['Ulaanbaatar','Mongolia',106.9,47.9,10950,35,-6,30,'end']
+];
+const raised=1420,target=3000;
+const posts=[
+  {d:'2026-11-28',t:'We bought a car',b:'$800, one owner, a full service history and a smell we can’t identify. Meet Gerald.',k:'car'},
+  {d:'2026-12-03',t:'Visa spreadsheet of doom',b:'Thirteen countries, a stack of visas and one shared spreadsheet with forty tabs. Rashad is coping.',k:'doc'},
+  {d:'2026-12-07',t:'Shakedown run',b:'250 miles, zero breakdowns, one lost hubcap. We are calling it a total success.',k:'hill'}
+];
+const usd=n=>'$'+n.toLocaleString('en-US');
+const mi=n=>(Math.round(n*0.621371/10)*10).toLocaleString('en-US')+' miles';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'})};
+
+const crewEl=document.getElementById('crew');
+crewEl.innerHTML=crew.map((m,i)=>`<details class="mate" data-i="${i}"><summary><h3>${esc(m.name)}</h3><span class="role">${esc(m.role)}</span></summary><p>${esc(m.bio)}</p></details>`).join('');
+const mates=[...crewEl.querySelectorAll('.mate')];
+const phone=matchMedia('(max-width:600px)');
+const setCrew=()=>mates.forEach(d=>d.open=!phone.matches);
+setCrew();phone.addEventListener('change',setCrew);
+crewEl.addEventListener('click',e=>{const sm=e.target.closest('summary');if(sm&&!phone.matches)e.preventDefault()});
+mates.forEach(d=>d.addEventListener('toggle',()=>{if(phone.matches&&d.open)mates.forEach(o=>{if(o!==d)o.open=false})}));
+document.querySelectorAll('.scene text[data-m]').forEach(t=>t.addEventListener('click',()=>{const d=mates[+t.dataset.m];if(!phone.matches)return;d.open=true;d.scrollIntoView({block:'nearest'})}));
+
+const tierList=document.getElementById('tiers');
+tierList.innerHTML=tiers.map(t=>`<li><button type="button" class="tier" data-id="${t.id}" aria-pressed="false"><span class="n">${t.n}</span><span><b>${esc(t.name)}</b><small>${esc(t.d)}</small>${t.t?'<span class="taken">Taken, thanks Hilltop Tires</span>':''}</span><span class="pr">${usd(t.p)}</span></button></li>`).join('');
+const pick=id=>{
+  document.querySelectorAll('.tier').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+  document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('on',s.dataset.id===id));
+};
+tierList.addEventListener('click',e=>{const b=e.target.closest('.tier');if(b)pick(b.dataset.id)});
+document.querySelectorAll('.slot').forEach(s=>s.addEventListener('click',()=>pick(s.dataset.id)));
+pick('roof');
+
+/* Map: rough equirectangular projection */
+const P=(lon,lat)=>[+((lon-6)*9.43).toFixed(1),+((61-lat)*13.9+30).toFixed(1)];
+const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const blob=pts=>{const p=pts.map(q=>P(q[0],q[1]));let d=`M${mid(p[p.length-1],p[0])}`;p.forEach((q,i)=>{d+=` Q${q} ${mid(q,p[(i+1)%p.length])}`});return d+'Z'};
+const seas=[
+  [[28,41.2],[28.6,43.5],[30,45.3],[33,46],[35,45],[37.5,47],[39.5,47],[38,45],[41.5,42],[39,41],[35,42],[31,41.1]],
+  [[47,44.5],[49,46.6],[51.5,47],[53,45.5],[51,44.5],[51.5,42],[53,41],[54,37.5],[51,36.6],[49,37.5],[49.5,40.4],[48,42.5]],
+  [[10,54.5],[13,54.3],[18,54.6],[21,55.5],[21.5,57.5],[18,59.5],[15,56.2],[12.5,56],[10.5,57.5]],
+  [[12.5,44.5],[13.7,45.6],[15,44.6],[19,41.8],[19.5,40],[18.5,40],[16,41.5],[14,42.6]],
+  [[23,40.5],[26,40.8],[26.7,39],[27.5,37],[23.5,36.5],[22.8,38]],
+  [[59,44.5],[60.5,46.5],[61.5,45.5],[60.5,44]],
+  [[74,46.5],[77,46.9],[79,46.5],[77,46.2]],
+  [[104,51.6],[105,51.4],[107,52.8],[109.5,55.4],[109,55.7],[106.5,53.5]]
+];
+const peaks=[[24.5,47.4],[43,42.9],[85,44.5],[88,49.5]];
+const words=[['Germany',8.6,46.4,22,'#5f5444','start'],['Türkiye',35,38.4,24],['Kazakhstan',66,48,30],['Russia',72,57.5,30],['Mongolia',98,42.8,30],['Black Sea',34.5,42.6,20,'#2c5d8f'],['Caspian',55.6,40.9,20,'#2c5d8f'],['ferry!',50.5,42.2,18,'#b3262d'],['Iran',55,32.5,24],['Afghanistan',66,33.6,24]];
+const pts=stops.map(s=>P(s[2],s[3]));
+let route=`M${pts[0]}`;for(let i=1;i<pts.length-1;i++)route+=` Q${pts[i]} ${mid(pts[i],pts[i+1])}`;route+=` L${pts[pts.length-1]}`;
+const ci=Math.max(0,Math.min(checkIn.stop,stops.length-1));
+let g='';
+for(let lon=10;lon<=110;lon+=10){const a=P(lon,60.5),b=P(lon,20.5);g+=`<path d="M${a} L${b}" stroke="#2c5d8f" stroke-opacity=".18" stroke-dasharray="3 7"/>`}
+for(let lat=30;lat<=60;lat+=10){const a=P(6.5,lat),b=P(111,lat);g+=`<path d="M${a} L${b}" stroke="#2c5d8f" stroke-opacity=".18" stroke-dasharray="3 7"/>`}
+const map=document.getElementById('map');
+map.innerHTML=g+`<g filter="url(#rough)">`
+  +seas.map(s=>`<path d="${blob(s)}" fill="url(#water)" stroke="#2c5d8f" stroke-width="2"/>`).join('')
+  +peaks.map(q=>{const [x,y]=P(q[0],q[1]);return `<path d="M${x-24} ${y+8} l8 -14 8 14 M${x-6} ${y+8} l10 -18 10 18 M${x+14} ${y+8} l7 -11 7 11" class="ink thin"/>`}).join('')
+  +(()=>{const [x,y]=P(63,42.3);let d='';for(let i=0;i<40;i++){const a=(i*137.5)%360*Math.PI/180,r=6+(i*7)%34;d+=`<circle cx="${(x+Math.cos(a)*r*1.6).toFixed(1)}" cy="${(y+Math.sin(a)*r*.6).toFixed(1)}" r="1.3" fill="#5f5444"/>`}return d})()
+  +`<path d="${route}" fill="none" stroke="#b3262d" stroke-width="3.5" stroke-dasharray="10 7" stroke-linecap="round"/>`
+  +`<g transform="translate(70 570)"><circle r="30" class="ink thin"/><path d="M0 -40 L7 0 L0 40 L-7 0Z" class="ink thin" fill="url(#hatch)"/><path d="M-40 0 H40" class="ink thin"/></g>`
+  +`</g>`
+  +words.map(w=>{const [x,y]=P(w[1],w[2]);return `<text x="${x}" y="${y}" font-size="${w[3]}" fill="${w[4]||'#5f5444'}" text-anchor="${w[5]||'middle'}">${esc(w[0])}</text>`}).join('')
+  +`<text x="70" y="524" font-size="22" text-anchor="middle" fill="#2e2216">N</text>`
+  +(()=>{const [x,y]=P(95,57);return `<text x="${x}" y="${y}" font-size="20" fill="#5f5444" text-anchor="middle">here be marmots</text>`})()
+  +`<text x="122" y="582" font-size="18" fill="#5f5444">not to scale, obviously</text>`
+  +stops.map((s,i)=>{const [x,y]=pts[i];const last=i===stops.length-1;
+    const mark=last?`<path d="M${x-10} ${y-10} L${x+10} ${y+10} M${x+10} ${y-10} L${x-10} ${y+10}" stroke="#b3262d" stroke-width="4" stroke-linecap="round"/>`
+      :`<circle cx="${x}" cy="${y}" r="7" fill="${i<ci?'#b3262d':'#faf3df'}" stroke="#2e2216" stroke-width="2.2"/>`;
+    return mark+`<text x="${x+s[6]}" y="${y+s[7]}" font-size="${last?26:22}" font-weight="700" fill="#2e2216" text-anchor="${s[8]}">${esc(s[0])}</text>`}).join('')
+  +(()=>{const [x,y]=pts[ci];return `<g filter="url(#rough)"><path d="M${x} ${y} V${y-46}" class="ink"/><path d="M${x} ${y-46} L${x+30} ${y-38} L${x} ${y-30}Z" fill="#b3262d" stroke="#2e2216" stroke-width="2"/></g><text x="${x+34}" y="${y-36}" font-size="20" fill="#b3262d">us</text>`})();
+
+const s=stops[ci];
+document.getElementById('ciWhere').textContent=`${s[0]}, ${s[1]}`;
+document.getElementById('ciMeta').textContent=checkIn.date?`${fmtDate(checkIn.date)}, ${mi(s[4])} down, ${mi(stops[stops.length-1][4]-s[4])} to go`:`Day 1 of about ${stops[stops.length-1][5]}, ${mi(stops[stops.length-1][4])} to go`;
+document.getElementById('ciNote').textContent=checkIn.note;
+
+const pct=Math.round(raised/target*100);
+document.getElementById('raised').textContent=usd(raised);
+document.getElementById('statRaised').textContent=usd(raised);
+document.getElementById('bar').style.width=Math.min(pct,100)+'%';
+document.getElementById('meter').setAttribute('aria-valuenow',pct);
+document.getElementById('pct').textContent=pct+'%';
+
+const launch=new Date(2027,6,18);
+const now=new Date();now.setHours(0,0,0,0);
+document.getElementById('days').textContent=Math.max(0,Math.round((launch-now)/864e5));
+
+const art={
+  car:'<path d="M20 128 Q200 120 380 126" class="ink thin"/><g transform="translate(110 56)"><path d="M0 56 V34 Q2 22 18 20 L54 16 L80 2 H138 Q148 2 154 10 L172 30 Q180 38 180 50 V56" class="ink" fill="rgba(227,189,98,.35)"/><path d="M64 16 L84 6 H112 V18Z M118 6 H138 L152 20 H118Z" class="ink thin" fill="url(#hatch)"/><circle cx="40" cy="58" r="14" class="ink" fill="#faf3df"/><circle cx="144" cy="58" r="14" class="ink" fill="#faf3df"/></g><text x="300" y="40" font-family="Caveat" font-size="24" fill="#b3262d">$800!</text>',
+  doc:'<g transform="rotate(-4 200 75)"><rect x="120" y="20" width="160" height="112" class="ink" fill="#faf3df"/>'+[0,1,2,3,4,5].map(r=>`<path d="M132 ${40+r*15} H${200+((r*37)%60)}" class="ink thin"/>`).join('')+'<path d="M232 52 l8 8 14 -16 M232 82 l16 16 M248 82 l-16 16" stroke="#b3262d" stroke-width="2.5" fill="none"/></g>',
+  hill:'<path d="M0 120 Q100 50 200 86 T400 66" class="ink"/><path d="M0 140 Q140 96 260 112 T400 104" class="ink thin"/><path d="M120 120 Q140 100 180 104" class="ink thin" stroke-dasharray="8 6"/><circle cx="320" cy="36" r="16" class="ink thin"/><path d="M60 40 q6 -6 12 0 q6 -6 12 0" class="ink thin"/>'
+};
+document.getElementById('posts').innerHTML=posts.map(p=>`<article class="post"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g filter="url(#rough)">${art[p.k]}</g></svg><time datetime="${p.d}">${fmtDate(p.d)}</time><h3>${esc(p.t)}</h3><p>${esc(p.b)}</p></article>`).join('');
+
+/* Supplies: thank-you tiers by amount given, and the item cards */
+const perks=[
+  {min:10,name:'Pit crew',d:'Your name on our thank-you list'},
+  {min:25,name:'Road crew',d:'Plus a shout-out in an Instagram story'},
+  {min:50,name:'Navigator',d:'Plus a tagged post of us using your gift'},
+  {min:100,name:'Co-pilot',d:'Plus your name hand-lettered on the dashboard'}
+];
+const tierOf=a=>perks.filter(p=>a>=p.min).pop();
+const items=[
+  {name:'Box of protein bars',price:25,want:6,got:2,icon:'bars',d:'24 bars a box. Breakfast, lunch and emergency morale on the long empty stretches.'},
+  {name:'10 gallons of gas',price:40,want:20,got:7,icon:'gas',d:'About one tank for Gerald, good for roughly 400 miles of road.'},
+  {name:'Spare tire',price:90,want:2,got:0,icon:'tire',d:'Mountain roads eat tires. Two spares means we only need to cry a little.'},
+  {name:'Engine oil, 5 quarts',price:30,want:4,got:1,icon:'oil',d:'One oil change somewhere in Central Asia, done by Luke in a parking lot.'},
+  {name:'Bag of coffee',price:15,want:8,got:8,icon:'coffee',d:'Ground coffee for the camp stove. Required before any border crossing.'},
+  {name:'Night in a guesthouse',price:35,want:10,got:3,icon:'bed',d:'A bed, a hot shower and a host who might fix our Russian.'},
+  {name:'Water filter',price:45,want:1,got:0,icon:'drop',d:'Rashad’s pick: clean water from any stream when the shops run out.'},
+  {name:'Tow rope and shackles',price:35,want:1,got:1,icon:'rope',d:'For the moment Gerald meets a sand dune or a river.'}
+];
+const ic={
+  bars:'<rect x="22" y="32" width="76" height="44" class="ink" fill="rgba(227,189,98,.45)"/><path d="M22 32 L34 20 H110 L98 32 M98 76 L110 64 V20" class="ink"/><path d="M34 46 H86 M34 58 H70" class="ink thin"/><path d="M50 20 L58 8 H90 L82 20" class="ink thin" fill="#faf3df"/>',
+  gas:'<path d="M34 22 H78 L90 34 V80 H34Z" class="ink" fill="rgba(179,38,45,.35)"/><path d="M44 22 V14 H60 V22 M44 42 L80 72 M80 42 L44 72" class="ink thin"/><path d="M90 34 L102 22" class="ink"/>',
+  tire:'<circle cx="60" cy="46" r="33" class="ink" fill="url(#hatch)"/><circle cx="60" cy="46" r="14" class="ink" fill="#faf3df"/><circle cx="60" cy="46" r="4" class="ink thin"/>',
+  oil:'<path d="M40 32 H80 V82 H40Z M52 32 V20 H68 V32" class="ink" fill="rgba(227,189,98,.45)"/><path d="M48 52 H72 M48 62 H66" class="ink thin"/><path d="M96 40 q7 11 0 15 q-7 -4 0 -15" class="ink thin" fill="#2e2216"/>',
+  coffee:'<path d="M32 36 H80 V70 Q80 82 68 82 H44 Q32 82 32 70Z" class="ink" fill="rgba(120,80,40,.3)"/><path d="M80 46 Q96 46 94 58 Q92 68 80 66" class="ink"/><path d="M46 28 q-6 -8 0 -16 M58 28 q-6 -8 0 -16 M70 28 q-6 -8 0 -16" class="ink thin"/>',
+  bed:'<path d="M18 78 V36 M18 60 H102 V78 M18 52 H102 V60" class="ink"/><rect x="24" y="40" width="22" height="12" rx="5" class="ink thin" fill="#faf3df"/><path d="M48 52 Q72 42 102 52" class="ink thin" fill="url(#hatch)"/><path d="M78 26 h5 l-5 7 h5 M88 14 h7 l-7 9 h7" class="ink thin"/>',
+  drop:'<path d="M60 12 Q88 50 84 62 A24 24 0 0 1 36 62 Q32 50 60 12Z" class="ink" fill="rgba(44,93,143,.3)"/><path d="M48 62 Q48 72 60 74" class="ink thin"/>',
+  rope:'<ellipse cx="56" cy="46" rx="34" ry="22" class="ink"/><ellipse cx="56" cy="46" rx="24" ry="14" class="ink thin"/><ellipse cx="56" cy="46" rx="13" ry="7" class="ink thin"/><path d="M90 46 Q102 62 96 76" class="ink"/><circle cx="96" cy="82" r="6" class="ink"/>'
+};
+const artOf=it=>`<g filter="url(#rough)">${ic[it.icon]}</g>`;
+document.getElementById('perks').innerHTML=perks.map(p=>`<li><b>${esc(p.name)}</b><em>${usd(p.min)}+</em> <span>${esc(p.d)}</span></li>`).join('');
+const grid=document.getElementById('grid');
+grid.innerHTML=items.map((it,i)=>{const full=it.got>=it.want,t=tierOf(it.price);return `<button type="button" class="card${full?' full':''}" data-i="${i}" aria-haspopup="dialog"><svg viewBox="0 0 120 90" aria-hidden="true">${artOf(it)}</svg>${full?'<span class="stamp">Stocked, thanks!</span>':''}<span class="nm">${esc(it.name)}</span><span class="pr">${usd(it.price)}</span><span class="mini"><i style="width:${Math.min(100,it.got/it.want*100)}%"></i></span><small>${it.got} of ${it.want} bought</small><span class="tag">${t?esc(t.name)+' perk':'Small thanks'}</span></button>`}).join('');
+
+const D=id=>document.getElementById(id);
+const idlg=D('itemDlg');
+let cur=0,qty=1;
+const draw=()=>{
+  const it=items[cur],left=Math.max(0,it.want-it.got),max=Math.max(left,5),tot=it.price*qty,t=tierOf(tot),nx=perks.find(p=>p.min>tot);
+  D('dArt').innerHTML=artOf(it);
+  D('dName').textContent=it.name;
+  D('dPrice').textContent=usd(it.price)+' each';
+  D('dDesc').textContent=it.d;
+  D('dBar').style.width=Math.min(100,it.got/it.want*100)+'%';
+  D('dGot').textContent=left?`${it.got} of ${it.want} bought, ${left} still needed`:`All ${it.want} bought. Thank you! Extra goes to the gas kitty.`;
+  D('dQty').textContent=qty;
+  D('dMinus').disabled=qty<=1;D('dPlus').disabled=qty>=max;
+  D('dTot').textContent=usd(tot);
+  D('dPerks').innerHTML=perks.map(p=>`<li class="${tot>=p.min?'on':''}">${esc(p.name)} (${usd(p.min)}+): ${esc(p.d)}</li>`).join('');
+  D('dNext').textContent=nx?`Add ${usd(nx.min-tot)} more to reach ${nx.name}.`:'Top tier. You are officially a co-pilot.';
+  D('dBuy').textContent=t?`Buy for ${usd(tot)} as ${t.name}`:`Buy for ${usd(tot)}`;
+  D('dMsg').textContent='';
+};
+const openItem=(i,from)=>{
+  cur=i;qty=1;draw();
+  try{idlg.showModal()}catch(e){idlg.setAttribute('open','')}
+  if(from&&idlg.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const a=from.getBoundingClientRect(),b=idlg.getBoundingClientRect();
+    idlg.animate([{transform:`translate(${a.left+a.width/2-(b.left+b.width/2)}px,${a.top+a.height/2-(b.top+b.height/2)}px) scale(${a.width/b.width})`,opacity:.4},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,.8,.3,1)'});
+  }
+};
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openItem(+c.dataset.i,c)});
+D('dClose').addEventListener('click',()=>idlg.close());
+idlg.addEventListener('click',e=>{if(e.target===idlg)idlg.close()});
+D('dMinus').addEventListener('click',()=>{qty--;draw()});
+D('dPlus').addEventListener('click',()=>{qty++;draw()});
+D('dPrev').addEventListener('click',()=>{cur=(cur+items.length-1)%items.length;qty=1;draw()});
+D('dNextBtn').addEventListener('click',()=>{cur=(cur+1)%items.length;qty=1;draw()});
+idlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')D('dPrev').click();if(e.key==='ArrowRight')D('dNextBtn').click()});
+D('dBuy').addEventListener('click',()=>{D('dMsg').textContent='On the finished site this opens checkout. Nothing was charged.'});
+
+const dlg=document.getElementById('dlg');
+document.querySelectorAll('[data-donate]').forEach(b=>b.addEventListener('click',()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}));
+}
+</script>
+</body>
+</html>
