@@ -4,201 +4,480 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LoveYouBye Field Kit Mockup</title>
-<meta name="claude:search" content="A design mockup of the LoveYouBye Mongol Rally team website styled as an overland expedition field kit and mission briefing. It shows a topographic map of the route from Berlin to Ulaanbaatar, crew dog tags with callsigns, insignia spots for sponsor logos on the Peugeot, a waypoint log with grid references and supply crate labels for buying the team gear. Khaki canvas, olive drab and black with red stamps and stencil lettering.">
+<meta name="claude:search" content="A design mockup of the LoveYouBye Mongol Rally team website styled as an overland expedition field kit and mission briefing. It has a topographic route map from Berlin to Ulaanbaatar with coordinates, crew dog tags with call signs, a vehicle dossier with insignia spots for sponsor logos, a waypoint log with grid references and a last-transmission check-in, a jerry can gauge for charity fundraising, supply crates with rank insignia tiers, and stamped field reports. Khaki canvas, olive drab and black with red stamps and stencil lettering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Archivo+Narrow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: deadpan mission briefing for a road trip in a tiny car
-   IDEA an expedition field kit: briefing sheet, topo map, dog tags, waypoint log, supply crate labels
-   PICTURE a wide topographic map with contour lines, grid, the red route and a launch stamp
+   IDEA an expedition field kit: briefing sheet, topo map with coordinates, dog tags, vehicle dossier, radio log, jerry can, supply crates, field reports
+   PICTURE a topographic map of the whole route with a lat/long frame, red route and waypoint markers
    COLOUR khaki canvas ground, olive drab bands, black ink, one stamp red
    TYPE Saira Stencil One (crate stencil) + Archivo Narrow
-   LAYOUT laptop: title and mission sheet across the top, topo map full width beneath; phone: title, sheet, map */
-:root{color-scheme:light;--bg:#d9cfae;--card:#e6ddbf;--olive:#4a5230;--olive2:#3a4126;--ink:#1d1e17;--mut:#5a5843;--red:#b3341f;--line:rgba(29,30,23,.28)}
+   LAYOUT phone first: title, mission sheet, map, stacked sections; laptop: sheet beside title, wider grids */
+:root{color-scheme:light;--bg:#d9cfae;--card:#e8dfc2;--paper:#efe8cf;--olive:#4a5230;--olive2:#3a4126;--ink:#1d1e17;--mut:#5a5843;--red:#b3341f;--sand:#f1c27a;--line:rgba(29,30,23,.28)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:60px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Archivo Narrow","Arial Narrow",sans-serif;overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html{scroll-behavior:smooth;scroll-padding-top:50px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Archivo Narrow","Arial Narrow",sans-serif;overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 h1,h2,h3{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:.25em}
-h3{font-size:26px}
-p{margin:0 0 1em;max-width:62ch}
-.band{padding:clamp(26px,3.5vw,48px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(32px,4.6vw,50px)}
+h3{font-size:23px}
+p{margin:0 0 .8em;max-width:62ch}
+.band{padding:28px max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
 .lede{color:var(--mut)}
-.mock{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;padding:6px 16px}
+.gr{display:block;font:600 13px "Archivo Narrow",sans-serif;color:var(--red);letter-spacing:.02em;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.olive .gr{color:var(--sand)}
+.mock{background:var(--ink);color:var(--bg);text-align:center;font-size:13px;padding:5px 12px}
 nav{position:sticky;top:0;z-index:5;background:var(--olive2);color:#e9e2c8}
-nav ul{display:flex;gap:4px 24px;list-style:none;margin:0 auto;padding:10px max(5vw,16px);max-width:1240px;overflow-x:auto;scrollbar-width:none}
-nav a{color:inherit;text-decoration:none;font:20px "Saira Stencil One",sans-serif;white-space:nowrap}
-nav a:hover{color:#f1c27a}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--olive);color:#efe8cf;border:2px solid var(--ink);font:20px "Saira Stencil One",sans-serif;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 auto;padding:0 max(4vw,16px);max-width:1180px;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav li{flex:none}
+nav a{display:block;padding:11px 0;color:inherit;text-decoration:none;font:18px "Saira Stencil One",sans-serif;white-space:nowrap}
+nav a:hover{color:var(--sand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;background:var(--olive);color:#efe8cf;border:2px solid var(--ink);font:19px "Saira Stencil One",sans-serif;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 .btn.red{background:var(--red)}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(24px,4vw,56px);align-items:end}
-.top h1{font-size:clamp(52px,8.5vw,112px)}
-.top h1 small{display:block;font-size:.38em;color:var(--olive)}
-.top p{font-size:20px;margin:14px 0 18px}
-.ctas{display:flex;gap:10px;flex-wrap:wrap}
-.sheet{background:var(--card);border:2px solid var(--ink);padding:16px 20px;position:relative}
-.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
-.sheet dt{font:600 15px "Archivo Narrow",sans-serif;color:var(--mut);padding-top:3px}
-.sheet dd{margin:0;font-weight:700;font-size:19px;border-bottom:1px dashed var(--line)}
-.sheet dd b{font:26px/1 "Saira Stencil One",sans-serif;color:var(--red)}
-.stamp{position:absolute;right:-8px;top:-18px;transform:rotate(8deg);border:3px solid var(--red);color:var(--red);font:18px/1 "Saira Stencil One",sans-serif;padding:6px 10px;background:rgba(230,221,191,.85)}
-.topo{display:block;width:100%;height:clamp(240px,30vw,380px);margin-top:clamp(18px,2.5vw,30px);border:2px solid var(--ink);background:#cfc39c}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font:17px/1 "Saira Stencil One",sans-serif;padding:5px 9px;transform:rotate(-6deg);background:rgba(239,232,207,.85)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px clamp(24px,4vw,56px);align-items:end}
+.top h1{font-size:clamp(46px,9vw,108px)}
+.top h1 small{display:block;font-size:.4em;color:var(--olive)}
+.top p{font-size:18px;margin:12px 0 16px}
+.ctas{display:grid;grid-template-columns:repeat(3,max-content);gap:10px}
+.sheet{background:var(--paper);border:2px solid var(--ink);padding:26px 18px 14px;position:relative}
+.sheet .stamp{position:absolute;right:10px;top:-16px}
+.sheet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:0}
+.sheet dt{font-weight:600;font-size:14px;color:var(--mut);padding-top:3px}
+.sheet dd{margin:0;font-weight:700;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.sheet dd b{font:24px/1 "Saira Stencil One",sans-serif;color:var(--red)}
+.fig{position:relative;height:clamp(240px,34vw,420px);margin-top:20px;border:2px solid var(--ink);background:#cfc39c}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
 .olive{background:var(--olive);color:#efe8cf}
 .olive .lede{color:#cfc8a8}
-.tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:16px}
-.tag{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
-.dog{width:120px;height:76px;border-radius:22px;background:linear-gradient(160deg,#e9eaea,#9da1a3 55%,#c9cccd);border:2px solid #22231b;position:relative;padding:10px 12px 0 30px;color:#3b3d3f;font:700 12px/1.25 "Archivo Narrow",sans-serif;text-shadow:0 1px 0 rgba(255,255,255,.7);box-shadow:2px 3px 0 rgba(0,0,0,.35)}
-.dog::before{content:"";position:absolute;left:10px;top:30px;width:11px;height:11px;border-radius:50%;background:var(--olive);border:2px solid #22231b}
-.dog b{display:block;font-size:15px}
-.tag h3{font-size:30px}
-.tag .cs{color:#f1c27a;font:20px "Saira Stencil One",sans-serif}
-.tag p{margin:2px 0 0;color:#d8d1b3;font-size:16px}
-.ins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.i{border:2px solid var(--ink);background:var(--card);padding:12px 14px}
-.i b{display:block;font:22px "Saira Stencil One",sans-serif}
-.i span{color:var(--mut);font-size:15px}
-.i em{display:block;font:28px "Saira Stencil One",sans-serif;color:var(--red);font-style:normal;margin-top:4px}
-.i.taken{opacity:.55}
-.scroll{overflow-x:auto;margin-top:14px;border:2px solid var(--ink)}
-table{width:100%;border-collapse:collapse;background:var(--card);font-variant-numeric:tabular-nums}
-th{text-align:left;font:600 15px "Archivo Narrow",sans-serif;color:var(--mut);padding:9px 12px;border-bottom:2px solid var(--ink)}
-td{padding:8px 12px;border-bottom:1px dashed var(--line);white-space:nowrap}
-th.n,td.n{text-align:right}
-td.wp{font:20px "Saira Stencil One",sans-serif}
-tr.now td{background:rgba(179,52,31,.12)}
-tr.now td.st{color:var(--red);font-weight:700}
-.ranks{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px;font-size:16px;color:var(--mut)}
-.ranks b{font:19px "Saira Stencil One",sans-serif;color:var(--ink)}
-.crates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
-.c{background:#8a7a4f;border:3px solid var(--ink);padding:6px;box-shadow:3px 3px 0 var(--ink);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 26px)}
-.c div{background:#efe8cf;border:2px solid var(--ink);padding:10px 12px}
-.c .k{font:16px "Saira Stencil One",sans-serif;color:var(--red)}
-.c h3{font-size:23px;margin:2px 0 6px}
-.c .p{font:30px/1 "Saira Stencil One",sans-serif}
-.c .bar{height:7px;border:1.5px solid var(--ink);margin:8px 0 3px}
-.c .bar i{display:block;height:100%;background:var(--olive)}
-.c small{color:var(--mut);font-size:14px}
+.tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.tag summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;list-style:none;cursor:default}
+.tag summary::-webkit-details-marker{display:none}
+.dog{width:112px;height:70px;border-radius:20px;background:linear-gradient(160deg,#eceded,#9da1a3 55%,#c9cccd);border:2px solid #22231b;position:relative;padding:9px 10px 0 28px;color:#3b3d3f;font:700 11px/1.25 "Archivo Narrow",sans-serif;text-shadow:0 1px 0 rgba(255,255,255,.7);box-shadow:2px 3px 0 rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+.dog::before{content:"";position:absolute;left:9px;top:28px;width:10px;height:10px;border-radius:50%;background:var(--olive);border:2px solid #22231b}
+.dog b{display:block;font-size:14px}
+.tag h3{font-size:28px}
+.tag .cs{color:var(--sand);font:18px "Saira Stencil One",sans-serif}
+.tag p{margin:10px 0 0;color:#d8d1b3;font-size:16px}
+.dossier{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.dossier>svg{display:block;width:100%;height:auto;background:var(--paper);border:2px solid var(--ink)}
+.slot{fill:var(--red);fill-opacity:0;stroke:var(--red);stroke-width:4;stroke-dasharray:12 8;cursor:pointer}
+.slot.on{fill-opacity:.28;stroke-dasharray:none}
+.ins{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.in{width:100%;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:9px 12px;background:var(--paper);border:2px solid var(--ink);color:var(--ink);font:inherit;cursor:pointer;min-height:54px}
+.in[aria-pressed=true]{background:#f6e3cf;border-color:var(--red)}
+.in i{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:17px "Saira Stencil One",sans-serif;font-style:normal}
+.in b{display:block;font:20px/1.1 "Saira Stencil One",sans-serif}
+.in small{color:var(--mut);font-size:14px}
+.in em{font:24px "Saira Stencil One",sans-serif;color:var(--red);font-style:normal;white-space:nowrap}
+.in.taken{opacity:.6}
+.spec{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.spec th{text-align:left;font-weight:600;color:var(--mut);padding:5px 10px 5px 0;border-bottom:1px dashed var(--line);width:40%}
+.spec td{padding:5px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.wp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start;margin-top:14px}
+.tx{background:var(--ink);color:#d8f0b8;padding:14px 16px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--olive)}
+.tx .h{display:flex;align-items:center;gap:8px;font:16px "Saira Stencil One",sans-serif;color:var(--sand)}
+.tx .h i{width:10px;height:10px;border-radius:50%;background:#7fd35a;box-shadow:0 0 8px #7fd35a}
+.tx b{display:block;font:34px/1.05 "Saira Stencil One",sans-serif;color:#efe8cf;margin-top:6px}
+.tx .co{font-variant-numeric:tabular-nums;color:#a9d48c}
+.tx p{margin:8px 0 0;font-size:15px}
+.log{list-style:none;margin:0;padding:0;border:2px solid var(--ink);background:var(--paper)}
+.log li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 12px;border-top:1px dashed var(--line)}
+.log li:first-child{border-top:0}
+.log .n{font:18px "Saira Stencil One",sans-serif}
+.log small{display:block;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.log .s{font-size:13px;font-weight:700;color:var(--mut);text-align:right;white-space:nowrap}
+.log li.now{background:#f3dccb}
+.log li.now .s{color:var(--red)}
+.fund{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.can{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.can text{font-family:"Saira Stencil One",sans-serif}
+.ranks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.rk{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;background:var(--paper);border:2px solid var(--ink);padding:8px 10px;line-height:1.2}
+.rk svg{width:40px;height:32px}
+.rk b{display:block;font:18px "Saira Stencil One",sans-serif}
+.rk span{font-size:13px;color:var(--mut)}
+.crates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.cr{position:relative;display:block;width:100%;text-align:left;background:#8a7a4f;border:3px solid var(--ink);padding:5px;box-shadow:3px 3px 0 var(--ink);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 24px);font:inherit;color:var(--ink);cursor:pointer}
+.cr:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.cr>span{display:block;background:var(--paper);border:2px solid var(--ink);padding:8px 10px}
+.cr .k{display:flex;justify-content:space-between;gap:6px;font:15px "Saira Stencil One",sans-serif;color:var(--red)}
+.cr .k small{color:var(--mut);font:600 12px "Archivo Narrow",sans-serif}
+.cr svg{display:block;width:100%;height:56px;margin:2px 0}
+.cr .nm{display:block;font:19px/1.05 "Saira Stencil One",sans-serif;margin:2px 0 4px}
+.cr .p{font:26px/1 "Saira Stencil One",sans-serif}
+.cr .bar{display:block;height:7px;border:1.5px solid var(--ink);margin:7px 0 2px}
+.cr .bar i{display:block;height:100%;background:var(--olive)}
+.cr small.c{color:var(--mut);font-size:13px}
+.cr .stamp{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);font-size:15px}
+.reports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.rep{position:relative;background:var(--paper);border:2px solid var(--ink);padding:12px 14px;box-shadow:3px 3px 0 rgba(29,30,23,.3)}
+.rep dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0 0 8px;font-size:13px;font-variant-numeric:tabular-nums}
+.rep dt{color:var(--mut)}
+.rep dd{margin:0;font-weight:700}
+.rep h3{font-size:22px;margin:4px 0 6px;padding-top:8px;border-top:1px dashed var(--line)}
+.rep p{margin:0;font-size:15px}
+.rep .stamp{position:absolute;right:10px;top:10px;font-size:14px;transform:rotate(8deg)}
 footer{background:var(--ink);color:#cfc8a8;font-size:15px}
-@media(max-width:900px){.top,.tags{grid-template-columns:minmax(0,1fr)}.ins,.crates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+footer h3{color:var(--bg);font-size:20px;margin-bottom:4px}
+dialog{background:var(--paper);color:var(--ink);border:3px solid var(--ink);padding:18px;width:min(560px,94vw);max-height:90vh;overflow:auto;box-shadow:6px 6px 0 var(--olive2)}
+dialog::backdrop{background:rgb(29 30 23 / .55)}
+.x{position:absolute;top:6px;right:6px;width:44px;height:44px;background:none;border:0;font:28px "Saira Stencil One",sans-serif;color:var(--ink);cursor:pointer}
+.dh{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;padding-right:34px}
+.dh svg{width:92px;height:70px;background:var(--card);border:2px solid var(--ink)}
+.dh h3{font-size:26px}
+.dh .p{font:22px "Saira Stencil One",sans-serif;color:var(--red)}
+#dDesc{margin:12px 0 8px;color:var(--mut)}
+.dbar{height:9px;border:2px solid var(--ink)}
+.dbar i{display:block;height:100%;background:var(--olive)}
+.qty{display:flex;align-items:center;gap:10px;margin:14px 0 10px}
+.qty button{width:44px;height:44px;background:var(--card);border:2px solid var(--ink);font:24px "Saira Stencil One",sans-serif;color:var(--ink);cursor:pointer}
+.qty button:disabled{opacity:.35}
+.qty output{font:28px "Saira Stencil One",sans-serif;min-width:1.4em;text-align:center}
+.qty .tot{margin-left:auto;font:32px "Saira Stencil One",sans-serif;color:var(--red)}
+.dr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.dr div{padding:6px;border:2px solid var(--line);text-align:center;font-size:12px;color:var(--mut);line-height:1.15}
+.dr svg{width:34px;height:26px;display:block;margin:0 auto 2px;opacity:.35}
+.dr div.on{border-color:var(--ink);background:#e7dbb3;color:var(--ink)}
+.dr div.on svg{opacity:1}
+#dNext{font-size:14px;color:var(--red);font-weight:700;margin:8px 0 12px}
+.dn{display:flex;justify-content:space-between;margin-top:10px}
+.dn button{background:none;border:0;font:17px "Saira Stencil One",sans-serif;color:var(--mut);min-height:44px;cursor:pointer}
+#dMsg{color:var(--red);font-size:14px;margin:8px 0 0;min-height:1.2em}
+.ph{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:900px){
+.top,.tags,.dossier,.wp,.fund,.reports{grid-template-columns:minmax(0,1fr)}
+.crates,.ranks{grid-template-columns:repeat(2,minmax(0,1fr))}
+footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
 @media(max-width:600px){
 body{font-size:16px}
-.top p{font-size:17px}
-.btn{min-height:44px;font-size:18px;padding:0 16px}
-.sheet{padding:12px 14px}.sheet dd{font-size:16px}.sheet dd b{font-size:22px}
-.topo{height:220px}
-.dog{width:104px;height:66px;font-size:11px;padding:8px 10px 0 28px}.dog b{font-size:13px}.dog::before{top:26px}
-.tag h3{font-size:26px}.tag p{font-size:15px}
-.crates{gap:10px}.c h3{font-size:19px}.c .p{font-size:24px}.c div{padding:8px 10px}
-th,td{padding:6px 9px;font-size:14px}
+.band{padding:22px 16px}
+h2{font-size:32px}
+.top p{font-size:16px}
+.ctas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ctas .btn:first-child{grid-column:1/-1}
+.btn{font-size:17px;padding:0 10px;min-height:44px}
+.sheet{padding:24px 14px 12px}
+.sheet dd b{font-size:21px}
+.fig{height:250px;margin-top:16px}
+.ph{display:inline}
+.tags{gap:0}
+.tag{border-top:1px solid rgba(239,232,207,.25);padding:8px 0}
+.tag summary{cursor:pointer;grid-template-columns:auto minmax(0,1fr) auto}
+.tag summary::after{content:"+";font:26px "Saira Stencil One",sans-serif;color:var(--sand)}
+.tag[open] summary::after{content:"−"}
+.dog{width:90px;height:56px;font-size:9.5px;padding:6px 8px 0 24px;border-radius:16px}.dog b{font-size:12px}.dog::before{top:22px;left:7px;width:9px;height:9px}
+.tag h3{font-size:24px}.tag .cs{font-size:16px}.tag p{margin:8px 0 4px;font-size:15px}
+.in{min-height:48px;padding:7px 10px}.in b{font-size:18px}.in em{font-size:21px}
+.tx b{font-size:30px}
+.log li{padding:6px 10px}
+.can{max-width:240px}
+.ranks{gap:6px}.rk{padding:6px 8px;grid-template-columns:32px minmax(0,1fr)}.rk svg{width:32px;height:26px}.rk b{font-size:16px}.rk span{font-size:12px}
+.crates{gap:9px}
+.cr>span{padding:6px 8px}
+.cr svg{height:42px}
+.cr .nm{font-size:16px}.cr .p{font-size:22px}
+.rep{padding:10px 12px}
+dialog{width:100%;max-width:100%;margin:auto 0 0;padding:14px;max-height:88vh;box-shadow:none;border-width:3px 0 0}
+.dh{grid-template-columns:70px minmax(0,1fr)}.dh svg{width:70px;height:54px}.dh h3{font-size:22px}
 }
 </style>
 </head>
 <body>
-<div class="mock">Mockup: expedition field kit direction. Same content as the live site, new look.</div>
-<nav aria-label="Main"><ul><li><a href="#crew">Crew</a></li><li><a href="#vehicle">Vehicle</a></li><li><a href="#log">Waypoints</a></li><li><a href="#charity">Charity</a></li><li><a href="#supplies">Supplies</a></li><li><a href="#reports">Field reports</a></li></ul></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="chev1" viewBox="0 0 40 32"><path d="M6 20 L20 10 L34 20" fill="none" stroke="#1d1e17" stroke-width="5"/></symbol>
+    <symbol id="chev2" viewBox="0 0 40 32"><path d="M6 15 L20 5 L34 15 M6 26 L20 16 L34 26" fill="none" stroke="#1d1e17" stroke-width="5"/></symbol>
+    <symbol id="chev3" viewBox="0 0 40 32"><path d="M6 11 L20 2 L34 11 M6 20 L20 11 L34 20 M6 29 L20 20 L34 29" fill="none" stroke="#1d1e17" stroke-width="4.5"/></symbol>
+    <symbol id="star" viewBox="0 0 40 32"><path d="M20 2 L24.5 12 L35 12.5 L27 19.5 L29.5 30 L20 24 L10.5 30 L13 19.5 L5 12.5 L15.5 12Z" fill="#1d1e17"/></symbol>
+  </defs>
+</svg>
+
+<div class="mock">Mockup: expedition field kit direction. Sample content throughout.</div>
+<nav aria-label="Main"><ul><li><a href="#crew">Crew</a></li><li><a href="#vehicle">Vehicle</a></li><li><a href="#waypoints">Waypoints</a></li><li><a href="#funding">Funding</a></li><li><a href="#supplies">Supplies</a></li><li><a href="#reports">Reports</a></li></ul></nav>
 
 <header class="band"><div class="wrap">
   <div class="top">
     <div>
+      <span class="gr">52.52°N 13.40°E → 47.92°N 106.91°E</span>
       <h1><small>Operation</small>LoveYouBye</h1>
       <p>Three friends, one tiny French hatchback, about 6,800 miles from Germany to Mongolia for the Mongol Rally.</p>
-      <div class="ctas"><a class="btn red" href="#charity">Donate to the NBDF</a><a class="btn" href="#supplies">Supply the team</a><a class="btn" href="#vehicle">Put your logo on the car</a></div>
+      <div class="ctas"><a class="btn red" href="#funding">Donate to the NBDF</a><a class="btn" href="#supplies">Supply the team</a><a class="btn" href="#vehicle">Sponsor the car</a></div>
     </div>
     <div class="sheet">
       <span class="stamp">Cleared for launch</span>
       <dl>
-        <dt>Objective</dt><dd>Ulaanbaatar, Mongolia</dd>
+        <dt>Objective</dt><dd>Ulaanbaatar, 47.92°N 106.91°E</dd>
         <dt>Departure</dt><dd><b id="days">–</b> days</dd>
         <dt>Distance</dt><dd><b>6,800</b> miles, 13 countries</dd>
-        <dt>Vehicle</dt><dd>Peugeot 107, 68 hp, call sign Gerald</dd>
-        <dt>Raised</dt><dd><b>$1,420</b> for the NBDF</dd>
+        <dt>Vehicle</dt><dd>LYB-1, 1.0 L, 68 hp</dd>
+        <dt>Funding</dt><dd><b id="sRaised">–</b> for the NBDF</dd>
       </dl>
     </div>
   </div>
-  <svg class="topo" id="topo" role="img" aria-label="Topographic map with the route from Berlin to Ulaanbaatar drawn in red"></svg>
+  <div class="fig"><svg id="topo" role="img" aria-label="Topographic map of the route from Berlin to Ulaanbaatar with latitude and longitude marks"></svg></div>
 </div></header>
 
 <section class="band olive" id="crew"><div class="wrap">
+  <span class="gr">Personnel</span>
   <h2>The crew</h2>
-  <p class="lede">Three people, three jobs, one very small car.</p>
-  <div class="tags">
-    <div class="tag"><div class="dog" aria-hidden="true"><b>SPENCER</b>LYB-01<br>TEAM LEAD</div><div><h3>Spencer</h3><div class="cs">Call sign: Frontman</div><p>Team leader. Handles border guards, sponsors and anyone else who will listen.</p></div></div>
-    <div class="tag"><div class="dog" aria-hidden="true"><b>LUKE</b>LYB-02<br>MECHANIC</div><div><h3>Luke</h3><div class="cs">Call sign: Spanner</div><p>Mechanic. Keeps the car alive with cable ties and stubbornness.</p></div></div>
-    <div class="tag"><div class="dog" aria-hidden="true"><b>RASHAD</b>LYB-03<br>NAVIGATOR</div><div><h3>Rashad</h3><div class="cs">Call sign: True North</div><p>Navigator and wilderness expert. Finds north, water and a camp spot.</p></div></div>
-  </div>
+  <p class="lede">Three people, three jobs, one very small car.<span class="ph"> Tap a tag to read more.</span></p>
+  <div class="tags" id="tags"></div>
 </div></section>
 
 <section class="band" id="vehicle"><div class="wrap">
+  <span class="gr">Vehicle dossier · LYB-1</span>
   <h2>Insignia spots</h2>
-  <p class="lede">Your logo rides all 6,800 miles on the car, in every photo and every field report.</p>
-  <div class="ins">
-    <div class="i"><b>Roof box</b><span>Biggest, both sides</span><em>$1,000</em></div>
-    <div class="i"><b>Hood</b><span>Front and centre</span><em>$650</em></div>
-    <div class="i taken"><b>Driver door</b><span>Taken: Hilltop Tires</span><em>$350</em></div>
-    <div class="i"><b>Rear window</b><span>Seen by everyone behind</span><em>$75</em></div>
+  <p class="lede">Your logo rides all 6,800 miles on the car, in every photo and every field report. Tap a spot to mark it on the car.</p>
+  <div class="dossier">
+    <svg viewBox="0 -20 1000 340" role="img" aria-label="Side view of the olive drab car with four numbered insignia spots">
+      <g stroke="#1d1e17" stroke-opacity=".1"><path d="M0 60H1000M0 140H1000M0 220H1000M200 -20V320M400 -20V320M600 -20V320M800 -20V320"/></g>
+      <ellipse cx="515" cy="292" rx="420" ry="14" fill="#1d1e17" opacity=".25"/>
+      <rect x="240" y="10" width="270" height="34" fill="#3a4126" stroke="#1d1e17" stroke-width="3"/>
+      <rect x="252" y="-12" width="40" height="22" fill="#4a5230" stroke="#1d1e17" stroke-width="3"/><rect x="298" y="-12" width="40" height="22" fill="#4a5230" stroke="#1d1e17" stroke-width="3"/>
+      <circle cx="455" cy="0" r="22" fill="#1d1e17"/><circle cx="455" cy="0" r="10" fill="#5a5843"/>
+      <path d="M112 250 V112 Q114 50 172 44 H610 Q640 44 660 64 L720 118 L860 132 Q912 140 918 190 V250Z" fill="#4a5230" stroke="#1d1e17" stroke-width="4"/>
+      <path d="M112 200 H918 V250 H112Z" fill="#3a4126"/>
+      <path d="M148 112 L156 72 Q160 60 176 60 H448 V112Z M462 60 H612 Q632 60 646 76 L688 112 H462Z" fill="#2a2e22" stroke="#1d1e17" stroke-width="3"/>
+      <path d="M456 60 V246" stroke="#1d1e17" stroke-width="3"/>
+      <circle cx="372" cy="170" r="38" fill="none" stroke="#efe8cf" stroke-width="5"/>
+      <path d="M372 192 Q340 168 352 152 Q364 140 372 154 Q380 140 392 152 Q404 168 372 192Z" fill="#efe8cf"/>
+      <text x="560" y="158" text-anchor="middle" font-family="Saira Stencil One" font-size="36" fill="#efe8cf">LYB-1</text>
+      <text x="200" y="158" text-anchor="middle" font-family="Saira Stencil One" font-size="18" fill="#cfc8a8">YOUR LOGO</text>
+      <text x="798" y="166" text-anchor="middle" font-family="Saira Stencil One" font-size="17" fill="#cfc8a8">YOUR LOGO</text>
+      <text x="375" y="34" text-anchor="middle" font-family="Saira Stencil One" font-size="18" fill="#cfc8a8">YOUR LOGO</text>
+      <rect x="880" y="150" width="30" height="18" fill="#f1c27a"/><rect x="114" y="140" width="12" height="24" fill="#b3341f"/>
+      <g fill="#1d1e17"><circle cx="220" cy="250" r="56"/><circle cx="750" cy="250" r="56"/></g>
+      <g fill="#5a5843" stroke="#1d1e17" stroke-width="3"><circle cx="220" cy="250" r="26"/><circle cx="750" cy="250" r="26"/></g>
+      <rect class="slot" data-id="roof" x="234" y="4" width="282" height="46"/>
+      <rect class="slot" data-id="hood" x="730" y="138" width="138" height="42"/>
+      <rect class="slot" data-id="door" x="488" y="118" width="146" height="54"/>
+      <rect class="slot" data-id="rear" x="132" y="132" width="138" height="40"/>
+      <g font-family="Saira Stencil One" font-size="20" text-anchor="middle">
+        <circle cx="540" cy="-2" r="17" fill="#efe8cf" stroke="#1d1e17" stroke-width="3"/><text x="540" y="5">1</text>
+        <circle cx="880" cy="118" r="17" fill="#efe8cf" stroke="#1d1e17" stroke-width="3"/><text x="880" y="125">2</text>
+        <circle cx="648" cy="104" r="17" fill="#efe8cf" stroke="#1d1e17" stroke-width="3"/><text x="648" y="111">3</text>
+        <circle cx="132" cy="116" r="17" fill="#efe8cf" stroke="#1d1e17" stroke-width="3"/><text x="132" y="123">4</text>
+      </g>
+    </svg>
+    <div>
+      <ul class="ins" id="ins"></ul>
+      <table class="spec"><tbody>
+        <tr><th>Designation</th><td>LYB-1, 2009 French hatchback</td></tr>
+        <tr><th>Engine</th><td>1.0 L, 3 cylinders, 68 hp</td></tr>
+        <tr><th>Odometer</th><td>92,000 miles</td></tr>
+        <tr><th>Field mods</th><td>Sump guard, roof rack, two spare tires, duct tape</td></tr>
+      </tbody></table>
+    </div>
   </div>
 </div></section>
 
-<section class="band" id="log" style="padding-top:0"><div class="wrap">
+<section class="band" id="waypoints" style="padding-top:0"><div class="wrap">
+  <span class="gr">Route · 13 waypoints</span>
   <h2>Waypoint log</h2>
   <p class="lede">Updated by hand each time we check in from the road.</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Waypoint</th><th>Location</th><th>Grid ref</th><th class="n">Miles</th><th class="n">Day</th><th>Status</th></tr></thead>
-    <tbody id="wps"></tbody>
-  </table></div>
+  <div class="wp">
+    <div class="tx" aria-live="polite">
+      <div class="h"><i></i>Last transmission</div>
+      <b id="txWhere">–</b>
+      <div class="co" id="txCo"></div>
+      <p id="txMeta"></p>
+      <p id="txNote"></p>
+    </div>
+    <ol class="log" id="log"></ol>
+  </div>
+</div></section>
+
+<section class="band olive" id="funding"><div class="wrap fund">
+  <div>
+    <span class="gr">Mission funding</span>
+    <h2>Fuel the cause</h2>
+    <p class="lede">Every rally team raises money for charity. Ours is the National Bleeding Disorders Foundation, which supports people living with hemophilia, von Willebrand disease and other bleeding disorders. We pay our own rally fees, car and visas, so every cent goes to the foundation.</p>
+    <p><b id="fPct">–</b> of our $3,000 objective.</p>
+    <button class="btn red" type="button" data-donate>Donate to the NBDF</button>
+  </div>
+  <svg class="can" id="can" viewBox="0 0 260 320" role="img" aria-label="Jerry can filled to the share of the $3,000 charity target raised so far"></svg>
 </div></section>
 
 <section class="band" id="supplies"><div class="wrap">
-  <h2>Supply drop</h2>
-  <p class="lede">Separate from the charity: these buy gear we'll actually use. Give more, get a louder thank-you.</p>
-  <div class="ranks"><span><b>Recruit</b> $10+ name on the list</span><span><b>Corporal</b> $25+ Instagram shout-out</span><span><b>Sergeant</b> $50+ tagged post</span><span><b>Commander</b> $100+ name on the dash</span></div>
-  <div class="crates">
-    <div class="c"><div><div class="k">Rations</div><h3>Protein bars, 24 units</h3><div class="p">$25</div><div class="bar"><i style="width:33%"></i></div><small>2 of 6 supplied</small></div></div>
-    <div class="c"><div><div class="k">Fuel</div><h3>Gasoline, 10 gallons</h3><div class="p">$40</div><div class="bar"><i style="width:35%"></i></div><small>7 of 20 supplied</small></div></div>
-    <div class="c"><div><div class="k">Parts</div><h3>Spare tire, 1 unit</h3><div class="p">$90</div><div class="bar"><i style="width:0"></i></div><small>0 of 2 supplied</small></div></div>
-    <div class="c"><div><div class="k">Fluids</div><h3>Engine oil, 5 quarts</h3><div class="p">$30</div><div class="bar"><i style="width:25%"></i></div><small>1 of 4 supplied</small></div></div>
-  </div>
+  <span class="gr">Supply drop · separate from the charity</span>
+  <h2>Supply the team</h2>
+  <p class="lede">These buy gear we'll actually use on the road. The more you give, the higher your rank.</p>
+  <div class="ranks" id="ranks"></div>
+  <div class="crates" id="crates"></div>
+  <p class="lede" style="font-size:14px;margin-top:10px">Tap a crate for details. Prices are estimates; anything extra goes into the gas kitty.</p>
 </div></section>
 
-<footer class="band"><div class="wrap">Mockup of the top half of the site. The charity section and field reports would follow in the same style.</div></footer>
+<section class="band" id="reports" style="padding-top:0"><div class="wrap">
+  <span class="gr">Field reports</span>
+  <h2>From base camp</h2>
+  <p class="lede">Reports from the garage now, from the road later.</p>
+  <div class="reports" id="reps"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><h3>Operation LoveYouBye</h3>Mongol Rally team. Objective 47.92°N 106.91°E, July 2027.</div>
+  <div><h3>Radio the team</h3>hello@loveyoubye.example<br>Instagram @loveyoubye</div>
+  <div><h3>About this mockup</h3>A design direction. Figures, dates, supplies and the route are sample content.</div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dName">
+  <button class="x" type="button" id="dClose" aria-label="Close">×</button>
+  <div class="dh"><svg id="dArt" viewBox="0 0 120 90" aria-hidden="true"></svg><div><span class="gr" id="dLot"></span><h3 id="dName"></h3><div class="p" id="dPrice"></div></div></div>
+  <p id="dDesc"></p>
+  <div class="dbar"><i id="dBar"></i></div>
+  <small id="dGot" style="color:var(--mut)"></small>
+  <div class="qty"><button type="button" id="dMinus" aria-label="One fewer">−</button><output id="dQty">1</output><button type="button" id="dPlus" aria-label="One more">+</button><span class="tot" id="dTot"></span></div>
+  <div class="dr" id="dRanks"></div>
+  <p id="dNext"></p>
+  <button class="btn red" type="button" id="dBuy" style="width:100%"></button>
+  <p id="dMsg" aria-live="polite"></p>
+  <div class="dn"><button type="button" id="dPrev">← Prev</button><button type="button" id="dNxt">Next →</button></div>
+</dialog>
+<dialog id="give"><button class="x" type="button" data-close aria-label="Close">×</button><h3>Donations open soon</h3><p style="margin-top:10px">On the finished site this goes to our fundraising page for the National Bleeding Disorders Foundation, so donations never pass through us.</p><button class="btn" type="button" data-close>Understood</button></dialog>
 
 <script>
 {
-const W=[['Berlin','Germany',13.4,52.5,0,1],['Prague','Czechia',14.4,50.1,220,2],['Budapest','Hungary',19,47.5,550,4],['Bucharest','Romania',26.1,44.4,1060,6],['Istanbul','Türkiye',29,41,1460,8],['Tbilisi','Georgia',44.8,41.7,2550,12],['Baku','Azerbaijan',49.9,40.4,2900,14],['Aktau','Kazakhstan',51.2,43.6,3080,16],['Samarkand','Uzbekistan',67,39.65,3950,20],['Bishkek','Kyrgyzstan',74.6,42.9,4540,24],['Almaty','Kazakhstan',76.9,43.2,4690,25],['Barnaul','Russia',83.8,53.35,5650,29],['Ulaanbaatar','Mongolia',106.9,47.9,6800,35]];
-const now=0;
-const ref=(lat,lon)=>`${Math.abs(lat).toFixed(1)}°N ${lon.toFixed(1)}°E`;
-document.getElementById('wps').innerHTML=W.map((w,i)=>`<tr class="${i===now?'now':''}"><td class="wp">WP${i+1}</td><td>${w[0]}, ${w[1]}</td><td>${ref(w[3],w[2])}</td><td class="n">${w[4].toLocaleString('en-US')}</td><td class="n">${w[5]}</td><td class="st">${i===now?'Next':i===W.length-1?'Objective':'Pending'}</td></tr>`).join('');
-const t=new Date();t.setHours(0,0,0,0);
-document.getElementById('days').textContent=Math.max(0,Math.round((new Date(2027,6,18)-t)/864e5));
-
-const svg=document.getElementById('topo');
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const peaks=Array.from({length:14},()=>[rnd(),rnd(),.5+rnd()]);
-const draw=()=>{
-  const Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
-  let g='';
-  for(let x=0;x<Wd;x+=80)g+=`<path d="M${x} 0V${H}" stroke="#1d1e17" stroke-opacity=".12"/>`;
-  for(let y=0;y<H;y+=80)g+=`<path d="M0 ${y}H${Wd}" stroke="#1d1e17" stroke-opacity=".12"/>`;
-  peaks.forEach((p,k)=>{const cx=p[0]*Wd,cy=p[1]*H,base=Math.min(Wd,H)*.09*p[2];
-    for(let r=1;r<=6;r++){let d='';for(let a=0;a<=36;a++){const t=a/36*Math.PI*2,n=1+.22*Math.sin(t*3+k)+.12*Math.cos(t*5+k*2),R=base*r*n;d+=(a?'L':'M')+(cx+Math.cos(t)*R*1.5).toFixed(1)+' '+(cy+Math.sin(t)*R).toFixed(1)}
-      g+=`<path d="${d}Z" fill="none" stroke="#6a5a33" stroke-opacity="${r%3?'.45':'.8'}" stroke-width="${r%3?1:1.6}"/>`}});
-  const mx=40,my=36;
-  const P=(lon,lat)=>[mx+(lon-12)/(108-12)*(Wd-2*mx),my+(54-lat)/(54-39)*(H-2*my)];
-  const pts=W.map(w=>P(w[2],w[3]));
-  g+=`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')}" fill="none" stroke="#f1e9cf" stroke-width="7" stroke-linejoin="round"/>`;
-  g+=`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')}" fill="none" stroke="#b3341f" stroke-width="3.5" stroke-dasharray="10 6" stroke-linejoin="round"/>`;
-  pts.forEach((p,i)=>{const end=i===0||i===pts.length-1;g+=end?`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle r="10" fill="none" stroke="#1d1e17" stroke-width="2.5"/><path d="M-16 0H16M0 -16V16" stroke="#1d1e17" stroke-width="2"/></g>`:`<rect x="${(p[0]-5).toFixed(1)}" y="${(p[1]-5).toFixed(1)}" width="10" height="10" fill="#1d1e17"/>`});
-  const lab=(p,txt,anchor,dx,dy)=>`<text x="${(p[0]+dx).toFixed(1)}" y="${(p[1]+dy).toFixed(1)}" text-anchor="${anchor}" font-family="Saira Stencil One" font-size="${Wd<520?16:20}" fill="#1d1e17" paint-order="stroke" stroke="#cfc39c" stroke-width="5">${txt}</text>`;
-  g+=lab(pts[0],'Start: Berlin','start',18,-14)+lab(pts[pts.length-1],'Objective: Ulaanbaatar','end',-20,-18);
-  if(Wd>=520)g+=lab(pts[6],'Caspian ferry','middle',0,34)+lab(pts[11],'Barnaul','middle',0,-16);
-  g+=`<g transform="translate(${Wd-60} ${H-56})"><circle r="28" fill="none" stroke="#1d1e17" stroke-width="1.5"/><path d="M0 -36L7 0L0 36L-7 0Z" fill="#1d1e17" fill-opacity=".8"/><text y="-42" text-anchor="middle" font-family="Saira Stencil One" font-size="16" fill="#1d1e17">N</text></g>`;
-  svg.innerHTML=g;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const usd=n=>'$'+n.toLocaleString('en-US');
+const co=(lat,lon)=>`${lat.toFixed(2)}°N ${lon.toFixed(2)}°E`;
+const raised=1420,target=3000,launch=new Date(2027,6,18);
+const checkIn={stop:0,date:'',note:'Not on the road yet. The car is getting new tires and a lot of stickers.'};
+const crew=[
+  {name:'Spencer',cs:'Frontman',id:'LYB-01',role:'Team lead',bio:'The charismatic one. Handles border guards, sponsors and anyone else who will listen.'},
+  {name:'Luke',cs:'Spanner',id:'LYB-02',role:'Mechanic',bio:'Keeps the car alive with spanners, cable ties and stubbornness. Will be found under the car.'},
+  {name:'Rashad',cs:'True North',id:'LYB-03',role:'Navigator',bio:'Navigator and wilderness expert. Finds north, clean water and a camp spot when the road runs out.'}
+];
+const spots=[{id:'roof',n:1,name:'Roof box',d:'Biggest, both sides',p:1000},{id:'hood',n:2,name:'Hood',d:'Front and center',p:650},{id:'door',n:3,name:'Driver door',d:'Taken: Hilltop Tires',p:350,t:1},{id:'rear',n:4,name:'Rear quarter',d:'Seen by everyone behind',p:75}];
+const W=[['Berlin','Germany',52.52,13.40,0,1],['Prague','Czechia',50.08,14.44,220,2],['Budapest','Hungary',47.50,19.04,550,4],['Bucharest','Romania',44.43,26.10,1060,6],['Istanbul','Türkiye',41.01,28.98,1460,8],['Tbilisi','Georgia',41.72,44.79,2550,12],['Baku','Azerbaijan',40.41,49.87,2900,14],['Aktau','Kazakhstan',43.65,51.17,3080,16],['Samarkand','Uzbekistan',39.65,66.96,3950,20],['Bishkek','Kyrgyzstan',42.87,74.59,4540,24],['Almaty','Kazakhstan',43.24,76.89,4690,25],['Barnaul','Russia',53.35,83.78,5650,29],['Ulaanbaatar','Mongolia',47.92,106.91,6800,35]];
+const ranks=[{min:10,name:'Recruit',d:'Name on the thank-you list',s:'chev1'},{min:25,name:'Corporal',d:'Plus an Instagram shout-out',s:'chev2'},{min:50,name:'Sergeant',d:'Plus a tagged post with your gift',s:'chev3'},{min:100,name:'Commander',d:'Plus your name on the dash',s:'star'}];
+const rankOf=a=>ranks.filter(r=>a>=r.min).pop();
+const items=[
+  {k:'Rations',name:'Protein bars, 24 units',price:25,want:6,got:2,ic:'bars',d:'Breakfast, lunch and emergency morale on the long empty stretches.'},
+  {k:'Fuel',name:'Gasoline, 10 gallons',price:40,want:20,got:7,ic:'gas',d:'About one tank, good for roughly 400 miles of road.'},
+  {k:'Parts',name:'Spare tire, 1 unit',price:90,want:2,got:0,ic:'tire',d:'Mountain roads eat tires. Two spares means we only need to cry a little.'},
+  {k:'Fluids',name:'Engine oil, 5 quarts',price:30,want:4,got:1,ic:'oil',d:'One oil change somewhere in Central Asia, done by Spanner in a parking lot.'},
+  {k:'Rations',name:'Coffee, 1 bag',price:15,want:8,got:8,ic:'coffee',d:'Ground coffee for the camp stove. Required before any border crossing.'},
+  {k:'Shelter',name:'Guesthouse, 1 night',price:35,want:10,got:3,ic:'bed',d:'A bed, a hot shower and a host who might fix our Russian.'},
+  {k:'Kit',name:'Water filter, 1 unit',price:45,want:1,got:0,ic:'drop',d:'True North’s pick: clean water from any stream when the shops run out.'},
+  {k:'Recovery',name:'Tow rope and shackles',price:35,want:1,got:1,ic:'rope',d:'For the moment the car meets a sand dune or a river.'}
+];
+const ic={
+  bars:'<rect x="24" y="30" width="72" height="42" fill="#4a5230" stroke="#1d1e17" stroke-width="3"/><path d="M34 46 H86 M34 58 H70" stroke="#efe8cf" stroke-width="4"/>',
+  gas:'<path d="M36 18 H78 L90 30 V82 H36Z" fill="#4a5230" stroke="#1d1e17" stroke-width="3"/><path d="M46 18 V10 H62 V18" fill="none" stroke="#1d1e17" stroke-width="4"/><path d="M46 40 L80 72 M80 40 L46 72" stroke="#1d1e17" stroke-width="4"/>',
+  tire:'<circle cx="60" cy="46" r="34" fill="#1d1e17"/><circle cx="60" cy="46" r="17" fill="#8a7a4f"/><circle cx="60" cy="46" r="6" fill="#1d1e17"/>',
+  oil:'<path d="M40 32 H80 V82 H40Z" fill="#4a5230" stroke="#1d1e17" stroke-width="3"/><path d="M52 32 V20 H68 V32" fill="#1d1e17"/><rect x="46" y="48" width="28" height="14" fill="#efe8cf"/>',
+  coffee:'<path d="M32 32 H80 V70 Q80 82 68 82 H44 Q32 82 32 70Z" fill="#4a5230" stroke="#1d1e17" stroke-width="3"/><path d="M80 42 Q96 42 94 56 Q92 66 80 64" fill="none" stroke="#1d1e17" stroke-width="5"/><path d="M46 24 V12 M58 24 V10 M70 24 V12" stroke="#5a5843" stroke-width="4"/>',
+  bed:'<path d="M48 20 L96 72 H24Z" fill="#4a5230" stroke="#1d1e17" stroke-width="3"/><path d="M60 72 L60 44 L70 72" fill="#1d1e17"/><path d="M14 74 H106" stroke="#1d1e17" stroke-width="4"/>',
+  drop:'<path d="M60 10 Q90 50 86 62 A26 26 0 0 1 34 62 Q30 50 60 10Z" fill="#4a5230" stroke="#1d1e17" stroke-width="3"/><path d="M46 62 Q46 72 58 74" fill="none" stroke="#efe8cf" stroke-width="4"/>',
+  rope:'<ellipse cx="56" cy="46" rx="36" ry="24" fill="none" stroke="#1d1e17" stroke-width="7"/><ellipse cx="56" cy="46" rx="20" ry="12" fill="none" stroke="#4a5230" stroke-width="7"/><path d="M92 46 Q104 64 96 80" fill="none" stroke="#1d1e17" stroke-width="6"/>'
 };
-const ro=new ResizeObserver(draw);ro.observe(svg);
+const posts=[['2026-11-28','We bought a car','$800, one owner, a full service history and a smell we can’t identify. LYB-1 is in service.'],['2026-12-03','Visa spreadsheet of doom','Thirteen countries, a stack of visas and one shared spreadsheet with forty tabs. True North is coping.'],['2026-12-07','Shakedown run','250 miles, zero breakdowns, one lost hubcap. We are calling it a total success.']];
+const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})};
+
+const today=new Date();today.setHours(0,0,0,0);
+$('days').textContent=Math.max(0,Math.round((launch-today)/864e5));
+$('sRaised').textContent=usd(raised);
+
+const phone=matchMedia('(max-width:600px)');
+$('tags').innerHTML=crew.map(c=>`<details class="tag"><summary><div class="dog" aria-hidden="true"><b>${esc(c.name.toUpperCase())}</b>${esc(c.id)}<br>${esc(c.role.toUpperCase())}</div><div><h3>${esc(c.name)}</h3><div class="cs">Call sign: ${esc(c.cs)}</div></div></summary><p>${esc(c.bio)}</p></details>`).join('');
+const tags=[...document.querySelectorAll('.tag')];
+const setTags=()=>tags.forEach(d=>d.open=!phone.matches);setTags();phone.addEventListener('change',setTags);
+$('tags').addEventListener('click',e=>{if(e.target.closest('summary')&&!phone.matches)e.preventDefault()});
+tags.forEach(d=>d.addEventListener('toggle',()=>{if(phone.matches&&d.open)tags.forEach(o=>{if(o!==d)o.open=false})}));
+
+$('ins').innerHTML=spots.map(s=>`<li><button type="button" class="in${s.t?' taken':''}" data-id="${s.id}" aria-pressed="false"><i>${s.n}</i><span><b>${esc(s.name)}</b><small>${esc(s.d)}</small></span><em>${usd(s.p)}</em></button></li>`).join('');
+const pick=id=>{document.querySelectorAll('.in').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));document.querySelectorAll('.slot').forEach(r=>r.classList.toggle('on',r.dataset.id===id))};
+$('ins').addEventListener('click',e=>{const b=e.target.closest('.in');if(b)pick(b.dataset.id)});
+document.querySelectorAll('.slot').forEach(r=>r.addEventListener('click',()=>pick(r.dataset.id)));
+pick('roof');
+
+const ci=Math.min(checkIn.stop,W.length-1),last=W[W.length-1];
+$('log').innerHTML=W.map((w,i)=>`<li class="${i===ci?'now':''}"><span class="n">WP${i+1}</span><span>${esc(w[0])}, ${esc(w[1])}<small>${co(w[2],w[3])}, mile ${w[4].toLocaleString('en-US')}, day ${w[5]}</small></span><span class="s">${i<ci?'Reached':i===ci?'Current':i===W.length-1?'Objective':'Pending'}</span></li>`).join('');
+$('txWhere').textContent=`WP${ci+1} ${W[ci][0]}`;
+$('txCo').textContent=co(W[ci][2],W[ci][3]);
+$('txMeta').textContent=`${(last[4]-W[ci][4]).toLocaleString('en-US')} miles to objective. ${checkIn.date?'Sent '+fmt(checkIn.date)+'.':'Day 1 is launch day.'}`;
+$('txNote').textContent=checkIn.note;
+
+const topo=$('topo');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const peaks=Array.from({length:16},()=>[rnd(),rnd(),.5+rnd()]);
+const L0=10,L1=110,A0=37,A1=56;
+const drawTopo=()=>{
+  const Wd=topo.clientWidth,H=topo.clientHeight;if(!Wd)return;
+  const sm=Wd<520,m=sm?26:34;
+  const P=(lat,lon)=>[m+(lon-L0)/(L1-L0)*(Wd-2*m),m+(A1-lat)/(A1-A0)*(H-2*m)];
+  let g='';
+  peaks.forEach((p,k)=>{const cx=p[0]*Wd,cy=p[1]*H,base=Math.min(Wd,H)*.08*p[2];
+    for(let r=1;r<=6;r++){let d='';for(let a=0;a<=36;a++){const t=a/36*Math.PI*2,n=1+.22*Math.sin(t*3+k)+.12*Math.cos(t*5+k*2),R=base*r*n;d+=(a?'L':'M')+(cx+Math.cos(t)*R*1.5).toFixed(1)+' '+(cy+Math.sin(t)*R).toFixed(1)}
+      g+=`<path d="${d}Z" fill="none" stroke="#6a5a33" stroke-opacity="${r%3?'.4':'.75'}" stroke-width="${r%3?1:1.5}"/>`}});
+  g+=`<rect x="${m}" y="${m}" width="${Wd-2*m}" height="${H-2*m}" fill="none" stroke="#1d1e17" stroke-width="1.5"/>`;
+  const fs=sm?10:12;
+  for(let lon=20;lon<=100;lon+=sm?20:10){const [x]=P(A0,lon);g+=`<path d="M${x.toFixed(1)} ${m}V${H-m}" stroke="#1d1e17" stroke-opacity=".15"/><text x="${x.toFixed(1)}" y="${H-m+fs+4}" text-anchor="middle" font-size="${fs}" fill="#1d1e17" font-family="Archivo Narrow">${lon}°E</text>`}
+  for(let lat=40;lat<=55;lat+=5){const [,y]=P(lat,L0);g+=`<path d="M${m} ${y.toFixed(1)}H${Wd-m}" stroke="#1d1e17" stroke-opacity=".15"/><text x="${m-4}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="${fs}" fill="#1d1e17" font-family="Archivo Narrow">${lat}°</text>`}
+  const pts=W.map(w=>P(w[2],w[3])),d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  g+=`<path d="${d}" fill="none" stroke="#efe8cf" stroke-width="7" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#b3341f" stroke-width="3.5" stroke-dasharray="10 6" stroke-linejoin="round"/>`;
+  pts.forEach((p,i)=>{if(i===0||i===pts.length-1)return;g+=`<rect x="${(p[0]-4.5).toFixed(1)}" y="${(p[1]-4.5).toFixed(1)}" width="9" height="9" fill="#1d1e17"/>`;if(Wd>=760)g+=`<text x="${p[0].toFixed(1)}" y="${(p[1]+(i%2?-10:20)).toFixed(1)}" text-anchor="middle" font-size="12" font-family="Saira Stencil One" fill="#1d1e17" paint-order="stroke" stroke="#cfc39c" stroke-width="4">WP${i+1}</text>`});
+  const cross=p=>`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle r="10" fill="none" stroke="#1d1e17" stroke-width="2.5"/><path d="M-16 0H16M0 -16V16" stroke="#1d1e17" stroke-width="2"/></g>`;
+  g+=cross(pts[0])+cross(pts[pts.length-1]);
+  const c=pts[ci];g+=`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="7" fill="#b3341f" stroke="#efe8cf" stroke-width="2.5"/>`;
+  const lab=(p,a,dx,dy,t1,t2)=>`<text x="${(p[0]+dx).toFixed(1)}" y="${(p[1]+dy).toFixed(1)}" text-anchor="${a}" font-family="Saira Stencil One" font-size="${sm?14:18}" fill="#1d1e17" paint-order="stroke" stroke="#cfc39c" stroke-width="5">${t1}</text><text x="${(p[0]+dx).toFixed(1)}" y="${(p[1]+dy+(sm?14:17)).toFixed(1)}" text-anchor="${a}" font-family="Archivo Narrow" font-weight="700" font-size="${sm?11:13}" fill="#b3341f" paint-order="stroke" stroke="#cfc39c" stroke-width="4">${t2}</text>`;
+  g+=lab(pts[0],'start',16,-26,'Start: Berlin',co(W[0][2],W[0][3]));
+  g+=lab(pts[pts.length-1],'end',-14,22,'Objective',co(last[2],last[3]));
+  if(Wd>=520)g+=lab(pts[6],'middle',0,32,'Caspian ferry','WP7 to WP8');
+  g+=`<g transform="translate(${Wd-m-30} ${m+40})"><circle r="${sm?18:24}" fill="#cfc39c" stroke="#1d1e17" stroke-width="1.5"/><path d="M0 ${sm?-26:-32}L6 0L0 ${sm?26:32}L-6 0Z" fill="#1d1e17" fill-opacity=".85"/><text y="${sm?-29:-36}" text-anchor="middle" font-family="Saira Stencil One" font-size="14" fill="#1d1e17">N</text></g>`;
+  topo.innerHTML=g;
+};
+const topoRO=new ResizeObserver(drawTopo);topoRO.observe(topo);
+
+const pct=Math.min(1,raised/target);
+let c='';
+const body='M40 70 Q40 52 58 52 H150 L214 90 V292 Q214 304 202 304 H52 Q40 304 40 292Z';
+c+=`<defs><clipPath id="canIn"><path d="${body}"/></clipPath></defs>`;
+c+=`<path d="M70 52 V28 Q70 18 80 18 H132 Q142 18 142 28 V52" fill="none" stroke="#1d1e17" stroke-width="10"/><rect x="168" y="44" width="26" height="22" fill="#1d1e17" transform="rotate(30 181 55)"/>`;
+c+=`<path d="${body}" fill="#3a4126" stroke="#1d1e17" stroke-width="5"/>`;
+const top=304-(304-60)*pct;
+c+=`<g clip-path="url(#canIn)"><rect x="30" y="${top.toFixed(1)}" width="200" height="${(310-top).toFixed(1)}" fill="#b3341f"/><path d="M30 ${top.toFixed(1)} q20 -6 40 0 t40 0 t40 0 t40 0 t40 0" fill="#c9502f"/></g>`;
+c+=`<path d="M62 120 L192 248 M192 120 L62 248" stroke="#1d1e17" stroke-width="8" opacity=".55"/>`;
+for(let v=0;v<=target;v+=500){const y=304-(304-60)*(v/target);c+=`<path d="M214 ${y.toFixed(1)} H232" stroke="#efe8cf" stroke-width="${v%1000?2:3}"/>`;if(v%1000===0)c+=`<text x="236" y="${(y+5).toFixed(1)}" font-size="14" fill="#efe8cf">${v/1000}K</text>`}
+c+=`<rect x="58" y="150" width="138" height="62" fill="#efe8cf" stroke="#1d1e17" stroke-width="3"/><text x="127" y="184" text-anchor="middle" font-size="28" fill="#b3341f">${usd(raised)}</text><text x="127" y="204" text-anchor="middle" font-size="12" fill="#1d1e17">RAISED FOR NBDF</text>`;
+$('can').innerHTML=c;
+$('fPct').textContent=Math.round(pct*100)+'%';
+
+$('ranks').innerHTML=ranks.map(r=>`<div class="rk"><svg aria-hidden="true"><use href="#${r.s}"/></svg><div><b>${esc(r.name)}</b><span>${usd(r.min)}+ · ${esc(r.d)}</span></div></div>`).join('');
+$('crates').innerHTML=items.map((it,i)=>{const full=it.got>=it.want;return `<button type="button" class="cr" data-i="${i}" aria-haspopup="dialog"><span><span class="k">${esc(it.k)}<small>LOT ${String(i+1).padStart(2,'0')}</small></span><svg viewBox="0 0 120 90" aria-hidden="true">${ic[it.ic]}</svg><span class="nm">${esc(it.name)}</span><span class="p">${usd(it.price)}</span><span class="bar"><i style="width:${Math.min(100,it.got/it.want*100)}%"></i></span><small class="c">${it.got} of ${it.want} supplied</small></span>${full?'<span class="stamp">Supplied</span>':''}</button>`}).join('');
+
+const dlg=$('dlg');let cur=0,qty=1;
+const draw=()=>{const it=items[cur],left=Math.max(0,it.want-it.got),max=Math.max(left,5),tot=it.price*qty,nx=ranks.find(r=>r.min>tot),rk=rankOf(tot);
+  $('dArt').innerHTML=ic[it.ic];$('dLot').textContent=`${it.k} · lot ${String(cur+1).padStart(2,'0')}`;$('dName').textContent=it.name;$('dPrice').textContent=usd(it.price)+' each';$('dDesc').textContent=it.d;
+  $('dBar').style.width=Math.min(100,it.got/it.want*100)+'%';$('dGot').textContent=left?`${it.got} of ${it.want} supplied, ${left} still needed`:`All ${it.want} supplied. Extra goes to the gas kitty.`;
+  $('dQty').textContent=qty;$('dMinus').disabled=qty<=1;$('dPlus').disabled=qty>=max;$('dTot').textContent=usd(tot);
+  $('dRanks').innerHTML=ranks.map(r=>`<div class="${tot>=r.min?'on':''}"><svg aria-hidden="true"><use href="#${r.s}"/></svg>${esc(r.name)}<br>${usd(r.min)}+</div>`).join('');
+  $('dNext').textContent=nx?`Add ${usd(nx.min-tot)} to make ${nx.name}: ${nx.d.toLowerCase()}.`:'Commander. Your name goes on the dash.';
+  $('dBuy').textContent=rk?`Supply for ${usd(tot)} as ${rk.name}`:`Supply for ${usd(tot)}`;$('dMsg').textContent=''};
+const open=i=>{cur=i;qty=1;draw();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+$('crates').addEventListener('click',e=>{const b=e.target.closest('.cr');if(b)open(+b.dataset.i)});
+$('dClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('dMinus').addEventListener('click',()=>{qty--;draw()});$('dPlus').addEventListener('click',()=>{qty++;draw()});
+$('dPrev').addEventListener('click',()=>{cur=(cur+items.length-1)%items.length;qty=1;draw()});
+$('dNxt').addEventListener('click',()=>{cur=(cur+1)%items.length;qty=1;draw()});
+$('dBuy').addEventListener('click',()=>{$('dMsg').textContent='On the finished site this opens checkout. Nothing was charged.'});
+
+$('reps').innerHTML=posts.map((p,i)=>`<article class="rep"><span class="stamp">Filed</span><dl><dt>Report</dt><dd>${String(i+1).padStart(3,'0')}</dd><dt>Date</dt><dd><time datetime="${p[0]}">${fmt(p[0])}</time></dd><dt>Grid ref</dt><dd>Base camp (classified)</dd></dl><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></article>`).join('');
+
+const give=$('give');
+document.querySelectorAll('[data-donate]').forEach(b=>b.addEventListener('click',()=>{try{give.showModal()}catch(e){give.setAttribute('open','')}}));
+give.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>give.close()));
 }
 </script>
 </body>
