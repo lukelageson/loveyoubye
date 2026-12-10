@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LoveYouBye Splat Mockup</title>
-<meta name="claude:search" content="A deliberately disgusting design mockup of the LoveYouBye Mongol Rally team website: chocolate brown and cream, a tiny hatchback dripping with an unexplained white fluid, flies and stink lines, sponsor spots that cover the stains, crew gut reports with shart risk, toilet stops with a food-and-bowel forecast, gross-out stretch goals that unlock with donations, a milk churn filling with warm white fluid, supplies like adult nappies and ring cream, and dispatches from the long drop.">
+<meta name="claude:search" content="A deliberately disgusting design mockup of the LoveYouBye Mongol Rally team website: chocolate brown and cream, a tiny hatchback dripping with an unexplained white fluid, flies and stink lines, sponsor spots that cover the stains, crew gut reports with shart risk, toilet stops with a food-and-bowel forecast, gross-out stretch goals that unlock with donations, a churn filling with mysterious white fluid, supplies like adult nappies and ring cream, and dispatches from the long drop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@ nav a:hover{color:var(--br3);text-decoration:underline wavy}
 .hero p.sub{font-size:18px;margin:8px 0 0;color:var(--mutd)}
 .car{display:block;width:100%;height:auto;margin:6px 0 10px}
 .ctas{display:flex;flex-wrap:wrap;gap:14px 12px;padding-bottom:12px}
-.roll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;background:var(--cr) radial-gradient(rgba(59,35,20,.12) 1.2px,transparent 1.4px) 0 0/9px 9px;color:var(--br);border-radius:4px;box-shadow:0 6px 0 var(--cr2)}
+.roll{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:22px;background:var(--cr) radial-gradient(rgba(59,35,20,.12) 1.2px,transparent 1.4px) 0 0/9px 9px;color:var(--br);border-radius:4px;box-shadow:0 6px 0 var(--cr2)}
 .roll div{padding:14px 16px;border-left:2px dashed rgba(59,35,20,.35)}
 .roll div:first-child{border-left:0}
 .roll b{display:block;font:900 clamp(28px,4.2vw,46px)/1 Nunito,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -192,6 +192,37 @@ nav::after{content:"";position:absolute;right:14%;top:100%;width:34px;height:130
 .bigsplat.fade{transition:opacity 1.2s;opacity:0}
 .chip{display:inline-block;margin-left:6px;font:900 11px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:1px 7px;border-radius:8px;background:var(--br3);color:var(--cr);vertical-align:1px}
 @media (prefers-reduced-motion:reduce){#swarm,nav::after{animation:none;display:none}.bigsplat,.bigsplat .run{animation:none}}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;margin-top:16px;align-items:start}
+.report{background:var(--cr);color:var(--br);border-radius:6px;padding:20px;position:relative;font-family:"Courier New",ui-monospace,monospace;box-shadow:0 6px 0 var(--cr2)}
+.report h3{font:900 20px Nunito,sans-serif;margin-bottom:10px}
+.report dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
+.report dt{font-weight:700;color:var(--mutl)}
+.report dd{margin:0}
+.report .tube{float:right;width:54px;height:150px;margin:0 0 8px 12px}
+.stamp{position:absolute;right:14px;bottom:16px;transform:rotate(-9deg);border:3px solid #b3341f;color:#b3341f;font:900 15px Nunito,sans-serif;letter-spacing:.1em;padding:4px 10px;border-radius:6px;opacity:.85}
+.faq details{background:var(--br2);border:2px solid var(--br3);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.faq summary{font-weight:900;cursor:pointer;font-size:17px}
+.faq details[open]{border-color:var(--cr)}
+.faq p{margin:8px 0 0;color:var(--mutd)}
+.fc{display:grid;gap:5px;justify-items:end}
+.drops{display:flex;gap:3px}
+.drops i{width:12px;height:15px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:#fff;border:2px solid var(--br);opacity:.25}
+.drops i.f{opacity:1}
+#flood{position:fixed;left:0;right:0;top:0;height:0;z-index:20;pointer-events:none;background:#fbf6ea;animation:flood 2.6s cubic-bezier(.5,0,.3,1) .3s forwards}
+#flood::after{content:"";position:absolute;left:0;right:0;top:100%;height:80px;background-repeat:repeat-x;background-size:200px 80px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' preserveAspectRatio='none'%3E%3Cpath fill='%23fbf6ea' d='M0 0H200V8C190 8 188 10 186 30C185 44 180 44 179 30C178 10 172 9 160 9C150 9 149 12 148 56C147 76 140 76 139 56C138 12 130 9 115 10C105 10 104 12 103 24C102 36 97 36 96 24C95 11 85 9 70 9C62 9 60 12 59 64C58 80 50 80 49 64C48 12 42 9 30 9C22 9 20 11 19 20C18 30 13 30 12 20C11 10 6 8 0 8Z'/%3E%3C/svg%3E")}
+#flood span{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:400 clamp(40px,9vw,110px)/1 "Rubik Wet Paint",Impact,sans-serif;color:var(--br);white-space:nowrap;opacity:0;animation:floodtxt 2.6s .3s forwards}
+@keyframes flood{0%{height:0}45%{height:100vh}62%{height:100vh}100%{height:0;opacity:.0}}
+@keyframes floodtxt{0%,30%{opacity:0}45%,60%{opacity:1}75%,100%{opacity:0}}
+#meter{position:fixed;right:8px;top:50%;transform:translateY(-50%);width:16px;height:180px;border:3px solid var(--cr);border-radius:10px;background:rgba(34,20,11,.85);z-index:6;overflow:hidden;pointer-events:none}
+#meter i{position:absolute;left:0;right:0;bottom:0;height:0;background:#fbf6ea}
+#meter b{position:absolute;right:26px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font:900 11px Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cr)}
+#meterWrap{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:6;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#flood{display:none}}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}#meterWrap{display:none}}
+@media (pointer:fine){body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='34'%3E%3Cpath d='M14 2C14 2 3 16 3 22a11 11 0 0 0 22 0C25 16 14 2 14 2Z' fill='%23fbf6ea' stroke='%233b2314' stroke-width='2.5'/%3E%3C/svg%3E") 14 2,auto}}
+.trail{position:absolute;width:9px;height:12px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:#fbf6ea;box-shadow:0 0 0 1.5px rgba(59,35,20,.5);pointer-events:none;z-index:7;animation:trail 1.1s ease-in forwards}
+@keyframes trail{from{transform:translateY(0);opacity:1}to{transform:translateY(70px) scaleY(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.trail{display:none}}
 dialog{border:3px solid var(--br);border-radius:20px;background:var(--cr);color:var(--br);max-width:400px;padding:22px}
 dialog::backdrop{background:rgba(34,20,11,.7)}
 dialog h2{font-size:38px}
@@ -207,8 +238,9 @@ dialog h2{font-size:38px}
 }
 @media (max-width:600px){
   .roll{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .roll div:nth-child(3){border-left:0}
+  .roll div:nth-child(odd){border-left:0}
   .roll div:nth-child(n+3){border-top:2px dashed rgba(59,35,20,.35)}
+  .roll div:last-child{grid-column:1/-1}
   .stat{grid-template-columns:7.5em minmax(0,1fr) 2em}
 }
 </style>
@@ -230,9 +262,11 @@ dialog h2{font-size:38px}
   </defs>
 </svg>
 
+<div id="flood" aria-hidden="true"><span>It’s everywhere</span></div>
+<div id="meterWrap" aria-hidden="true"><div id="meter"><i></i></div></div>
 <div class="mock">Design mockup. Figures, dates, donations and supplies are sample content. Viewer discretion advised. Do not lick the screen.</div>
 <nav aria-label="Sections"><ul>
-  <li><a href="#crew">Suspects</a></li><li><a href="#gerald">The stain</a></li><li><a href="#route">Toilet stops</a></li><li><a href="#charity">Charity</a></li><li><a href="#goals">Watch us suffer</a></li><li><a href="#supplies">Bum supplies</a></li><li><a href="#dispatches">Long drop</a></li>
+  <li><a href="#crew">Suspects</a></li><li><a href="#gerald">The stain</a></li><li><a href="#fluid">The fluid</a></li><li><a href="#route">Toilet stops</a></li><li><a href="#charity">Charity</a></li><li><a href="#goals">Watch us suffer</a></li><li><a href="#supplies">Bum supplies</a></li><li><a href="#dispatches">Long drop</a></li>
 </ul></nav>
 
 <div class="drip c" data-fall></div>
@@ -249,16 +283,17 @@ dialog h2{font-size:38px}
   <p class="tapnote">Tap anywhere. Go on. Make a mess.</p>
   <div class="roll" aria-label="Expedition numbers">
     <div><b id="days">–</b><span>days until we soil ourselves</span></div>
-    <div><b>~6,800</b><span>miles of ring sting</span></div>
+    <div><b>~6,800</b><span>miles, dripping the whole way</span></div>
     <div><b>13</b><span>countries, 13 strains of E. coli</span></div>
     <div><b id="raisedTop">–</b><span>raised for the NBDF</span></div>
+    <div><b>4.2 L</b><span>white fluid wiped off Gerald so far</span></div>
   </div>
 </div></header>
 
 <div class="drip b"></div>
 <section class="band cream" id="crew"><div class="wrap">
   <h2>The suspects</h2>
-  <p class="lede">Three men, one tiny car, 35 days, zero showers. The smell is the fourth crew member, and it has started making decisions.</p>
+  <p class="lede">Three men, one tiny car, 35 days, zero showers. The smell is the fourth crew member. The white fluid is the fifth, and it has started making decisions.</p>
   <div class="cards" id="crewCards"></div>
 </div></section>
 
@@ -282,12 +317,40 @@ dialog h2{font-size:38px}
       </dl>
     </div>
   </div>
+</div>
+<div class="wrap" id="fluid" style="margin-top:48px">
+  <h2>The fluid: a field guide</h2>
+  <p class="lede">We scraped a sample off the roof box and wrote down everything we know. It is not much. It is too much.</p>
+  <div class="lab">
+    <div class="report">
+      <svg class="tube" viewBox="0 0 54 150" aria-hidden="true"><path d="M12 4h30v120a15 15 0 0 1-30 0Z" fill="#fff" stroke="#3b2314" stroke-width="3"/><path d="M14 40h26v84a13 13 0 0 1-26 0Z" fill="#fbf6ea"/><path d="M14 40q6 6 13 0t13 0" fill="none" stroke="#c8ad8f" stroke-width="2"/><path d="M42 30q8 4 6 18q-2 8-4 0Z" fill="#fbf6ea" stroke="#3b2314" stroke-width="1.5"/><rect x="8" y="0" width="38" height="8" rx="3" fill="#6b4126"/></svg>
+      <h3>Sample 001</h3>
+      <dl>
+        <dt>Colour</dt><dd>White. Mostly.</dd>
+        <dt>Thickness</dt><dd>Somewhere between yoghurt and PVA glue</dd>
+        <dt>Temperature</dt><dd>Warm. Even at night. Especially at night.</dd>
+        <dt>Smell</dt><dd>Bleach and regret</dd>
+        <dt>Found on</dt><dd>Roof box, bonnet, door handles, the inside of the windscreen, Luke</dd>
+        <dt>Source</dt><dd>Unknown</dd>
+        <dt>Comes back</dt><dd>Yes. Overnight. Thicker.</dd>
+      </dl>
+      <span class="stamp">Do not taste</span>
+    </div>
+    <div class="faq">
+      <details open><summary>Where does it come from?</summary><p>We don’t know. We have stopped asking. It is on the inside of the windscreen too, which raises questions we are not ready to answer.</p></details>
+      <details><summary>Have you tried washing it off?</summary><p>Twice. It came back thicker. The second time it came back warmer.</p></details>
+      <details><summary>Is it dangerous?</summary><p>It dissolved a wet wipe. It did not dissolve Luke’s hair. We are watching Luke’s hair.</p></details>
+      <details><summary>Why is it warm?</summary><p>Next question.</p></details>
+      <details><summary>Can I have some?</summary><p>Yes. See the $2,000 stretch goal. It arrives signed.</p></details>
+      <details><summary>Will it survive to Mongolia?</summary><p>We think it will outlive us. See the $2,500 stretch goal.</p></details>
+    </div>
+  </div>
 </div></section>
 
 <div class="drip b"></div>
 <section class="band cream" id="route"><div class="wrap">
   <h2>Toilet stops</h2>
-  <p class="lede">The route, give or take visas, ferries and breakdowns. Each stop gets a loo forecast in rolls of toilet paper, a note on what the local food will do to us, and the Bristol Stool Scale type we expect. Type 7 is pure liquid. Count the sevens.</p>
+  <p class="lede">The route, give or take visas, ferries and breakdowns. Each stop gets a loo forecast in rolls of toilet paper, a drip forecast in drops of white fluid, a note on what the local food will do to us, and the Bristol Stool Scale type we expect. Type 7 is pure liquid. Count the sevens.</p>
   <div class="checkin" id="checkin"></div>
   <ol class="route" id="stops"></ol>
   <p class="note">Forecasts are guesses. Ulaanbaatar is a one-roll city because we expect to arrive with one roll left, and it will be damp.</p>
@@ -304,7 +367,7 @@ dialog h2{font-size:38px}
   </div>
   <div>
   <svg class="churn" viewBox="0 0 200 280" role="img" aria-labelledby="churnT">
-    <title id="churnT">Milk churn, filled to the share of the target raised so far</title>
+    <title id="churnT">Churn of white fluid, filled to the share of the target raised so far</title>
     <defs>
       <clipPath id="churnClip"><path d="M70 40h60v22c0 6 22 10 26 28v156c0 14-10 22-24 22H68c-14 0-24-8-24-22V90c4-18 26-22 26-28Z"/></clipPath>
     </defs>
@@ -321,7 +384,7 @@ dialog h2{font-size:38px}
     <path d="M150 74c2 0 4 2 4 6v16c0 5-6 5-6 0V80c0-4 1-6 2-6Z" fill="var(--cr)" opacity=".9"/>
     <path d="M128 228h-56" stroke="var(--br3)" stroke-width="3" stroke-dasharray="4 5"/>
   </svg>
-  <p class="churnCap">The churn fills with warm white fluid as the money comes in. It is mare’s milk. Probably. Spencer has to drink whatever is in it at the finish.</p>
+  <p class="churnCap">The churn fills with mysterious white fluid as the money comes in. We don’t know where it comes from either. Spencer has to drink whatever is in it at the finish.</p>
 </div></div>
 <div class="wrap" id="goals" style="margin-top:44px">
   <h2>Pay to watch us suffer</h2>
@@ -332,7 +395,7 @@ dialog h2{font-size:38px}
 <div class="drip b"></div>
 <section class="band cream" id="supplies"><div class="wrap">
   <h2>Bum supplies</h2>
-  <p class="lede">Separate from the charity, these buy things we will actually use. Seven are for the bum end. One is for the white stuff.</p>
+  <p class="lede">Separate from the charity, these buy things we will actually use. Four are for the bum end. Four are for the white stuff.</p>
   <div class="items" id="items"></div>
 </div></section>
 
@@ -417,18 +480,18 @@ document.getElementById('sponsorCar').addEventListener('click',e=>{const g=e.tar
 
 /* crew */
 const crew=[
-  {name:'Spencer',role:'Team leader, on the roof, upwind',bio:'Handles border guards, sponsors and anyone else who will stand close enough.',q:'Has never once closed a toilet door. Narrates while he goes. Will narrate in Kazakhstan.',s:[35,88,60,92]},
-  {name:'Luke',role:'Mechanic, at the wheel, sitting on a towel',bio:'Keeps Gerald alive with spanners, cable ties and whatever that white stuff is. It works as a sealant.',q:'Packed forty rolls. Has used six. We have not left the driveway. Nobody has asked him why.',s:[20,97,99,30]},
-  {name:'Rashad',role:'Navigator, in the back, breathing through his mouth',bio:'Knows which way is north by smell alone, and where to dig when the road runs out.',q:'Once used the wrong yurt. The family still talks about it. They burned the rug.',s:[65,60,45,75]}
+  {name:'Spencer',role:'Team leader, on the roof, upwind',bio:'Handles border guards, sponsors and anyone else who will stand close enough.',q:'Has never once closed a toilet door. Narrates while he goes. Will narrate in Kazakhstan.',s:[35,88,72,64]},
+  {name:'Luke',role:'Mechanic, at the wheel, sitting on a towel',bio:'Keeps Gerald alive with spanners, cable ties and whatever that white stuff is. It works as a sealant.',q:'Got the white stuff in his hair on day one. It set overnight. He calls it product now. He has been complimented on it.',s:[20,97,99,96]},
+  {name:'Rashad',role:'Navigator, in the back, breathing through his mouth',bio:'Knows which way is north by smell alone, and where to dig when the road runs out.',q:'Once used the wrong yurt. The family still talks about it. They burned the rug.',s:[65,60,40,58]}
 ];
-const gutLabels=['Bowel control','Shart risk','Skid mark index','Airag tolerance'];
+const gutLabels=['Bowel control','Shart risk','Fluid exposure','Stickiness'];
 const face=i=>`<svg class="face" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="var(--cr)" stroke="var(--br)" stroke-width="3"/><circle cx="22" cy="26" r="3" fill="var(--br)"/><circle cx="38" cy="26" r="3" fill="var(--br)"/>${['<path d="M19 38q11 9 22 0" fill="none" stroke="var(--br)" stroke-width="3" stroke-linecap="round"/>','<path d="M20 40q10-6 20 0" fill="none" stroke="var(--br)" stroke-width="3" stroke-linecap="round"/><path d="M44 14q4 6 0 9q-4-3 0-9Z" fill="#8fc3d6"/>','<path d="M21 39h18" stroke="var(--br)" stroke-width="3" stroke-linecap="round"/>'][i]}</svg>`;
 document.getElementById('crewCards').innerHTML=crew.map((m,i)=>`<article class="mate"><header>${face(i)}<div><h3>${esc(m.name)}</h3><div class="r">${esc(m.role)}</div></div></header><div class="gut">Gut report</div>${m.s.map((v,j)=>`<div class="stat"><span>${gutLabels[j]}</span><i style="--v:${v}%"></i><b>${v}</b></div>`).join('')}<p>${esc(m.bio)}</p><p class="q">${esc(m.q)}</p></article>`).join('');
 
 /* route */
-const stops=[['Berlin','Germany',0,1,5,'Bratwurst. A solid start. Possibly the last solid anything.',4],['Prague','Czechia',350,2,5,'Pilsner, eleven of them. The seal is broken.',5],['Budapest','Hungary',880,4,4,'Paprika. Ring of fire, both directions.',5],['Bucharest','Romania',1700,6,4,'Mici sausages from a van. The van had flies. Now we do.',6],['Istanbul','Türkiye',2350,8,4,'Kebab at 3 a.m. Regret by 6. Rashad’s boxers by 7.',6],['Tbilisi','Georgia',4100,12,3,'Khachapuri. A pound of cheese goes in. Something else comes out.',5],['Baku','Azerbaijan',4670,14,3,'Thirty hours on the cargo ferry. One toilet, ninety truckers. It has no door. It barely has a floor.',7],['Aktau','Kazakhstan',4950,16,2,'Camel milk. Warm, white, and coming back out the same colour.',7],['Samarkand','Uzbekistan',6350,20,2,'Plov cooked in sheep fat. The point of no return.',7],['Bishkek','Kyrgyzstan',7300,24,2,'Kumis, fermented horse milk. White fluid, round two.',7],['Almaty','Kazakhstan',7550,25,3,'A proper toilet. We may cry. We may move in.',4],['Barnaul','Russia',9100,29,2,'Mystery dumplings. Juicy. Too juicy.',6],['Ulaanbaatar','Mongolia',10950,35,1,'Airag. Pure liquid. Both ends. Simultaneously.',7]];
+const stops=[['Berlin','Germany',0,1,5,'Bratwurst. A solid start. Possibly the last solid anything.',4],['Prague','Czechia',350,2,5,'Pilsner, eleven of them. The seal is broken.',5],['Budapest','Hungary',880,4,4,'Paprika. Ring of fire, both directions.',5],['Bucharest','Romania',1700,6,4,'Mici sausages from a van. The van had flies. Now we do.',6],['Istanbul','Türkiye',2350,8,4,'Kebab at 3 a.m. Regret by 6. Rashad’s boxers by 7.',6],['Tbilisi','Georgia',4100,12,3,'The sulphur baths, to scrub the white stuff off. The attendant asks us to leave. The water turns cloudy.',5],['Baku','Azerbaijan',4670,14,3,'Thirty hours on the cargo ferry. One toilet, ninety truckers. It has no door. It barely has a floor.',7],['Aktau','Kazakhstan',4950,16,2,'A roadside cafe serves us a glass of mysterious white fluid. Warm. Free. We drink it. It comes back out the same colour.',7],['Samarkand','Uzbekistan',6350,20,2,'Plov cooked in sheep fat. The point of no return.',7],['Bishkek','Kyrgyzstan',7300,24,2,'A second glass of mysterious white fluid, from a different stranger. Thicker this time. Round two.',7],['Almaty','Kazakhstan',7550,25,3,'A real car wash. Gerald goes in white. Gerald comes out white. The attendant goes home early.',4],['Barnaul','Russia',9100,29,2,'Mystery dumplings. The juice is white. Nobody asks.',6],['Ulaanbaatar','Mongolia',10950,35,1,'The welcome drink is a bowl of mysterious white fluid. Pure liquid. Both ends. Simultaneously.',7]];
 const mi=k=>(Math.round(k*0.621371/10)*10).toLocaleString('en-US')+' miles';
-document.getElementById('stops').innerHTML=stops.map(([c,co,k,d,r,n,b],i)=>`<li class="stop"><span class="dot"><svg aria-hidden="true"><use href="#drop" fill="${i<=checkin.stop?'var(--br)':'none'}" stroke="var(--br)" stroke-width="2.5"/></svg></span><div><h3>${esc(c)}</h3><small>${esc(co)} · day ${d} · ${k?mi(k):'start line'}</small><em>${esc(n)}<span class="chip">Type ${b}</span></em></div><span class="rolls" role="img" aria-label="Loo forecast ${r} of 5 rolls">${[1,2,3,4,5].map(n=>`<i${n<=r?' class="f"':''}></i>`).join('')}</span></li>`).join('');
+document.getElementById('stops').innerHTML=stops.map(([c,co,k,d,r,n,b],i)=>{const f=[1,2,2,3,3,4,3,5,3,5,4,4,5][i];return `<li class="stop"><span class="dot"><svg aria-hidden="true"><use href="#drop" fill="${i<=checkin.stop?'var(--br)':'none'}" stroke="var(--br)" stroke-width="2.5"/></svg></span><div><h3>${esc(c)}</h3><small>${esc(co)} · day ${d} · ${k?mi(k):'start line'}</small><em>${esc(n)}<span class="chip">Type ${b}</span></em></div><span class="fc"><span class="rolls" role="img" aria-label="Loo forecast ${r} of 5 rolls">${[1,2,3,4,5].map(n=>`<i${n<=r?' class="f"':''}></i>`).join('')}</span><span class="drops" role="img" aria-label="Drip forecast ${f} of 5 drops">${[1,2,3,4,5].map(n=>`<i${n<=f?' class="f"':''}></i>`).join('')}</span></span></li>`}).join('');
 document.getElementById('checkin').innerHTML=`<svg width="34" height="40" aria-hidden="true"><use href="#drop" fill="var(--cr)"/></svg><div><b>Last check-in, ${new Date(checkin.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</b>${checkin.stop<0?'':esc(stops[checkin.stop][0])+'. '}${esc(checkin.note)}</div>`;
 
 /* charity */
@@ -443,11 +506,11 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){fill();o.disconnect()
 /* stretch goals */
 const goals=[
   [250,'Luke wears the same underpants from Berlin to Ulaanbaatar. 35 days. No turning them inside out.'],
-  [500,'Luke eats a whole bag of dried horse meat in one sitting, then drives eight hours with the windows shut.'],
-  [1000,'Rashad crosses the Pamir Highway with only the trowel. No paper. Leaves only.'],
-  [1500,'Spencer downs a full bowl of airag, the warm white fermented one, on camera, and we film the aftermath. All of it.'],
+  [500,'Luke finds out where the white fluid is coming from. On camera. In goggles. Whatever he finds, you see it.'],
+  [1000,'Rashad crosses the Pamir Highway with only the trowel. No paper. Leaves only. Nobody showers from there to the finish.'],
+  [1500,'Spencer downs a full bowl of mysterious white fluid, warm, on camera, and we film the aftermath. All of it.'],
   [2000,'We bottle a sample of Gerald’s mystery white fluid and post it to our top donor. Signed by all three of us.'],
-  [2500,'Nobody showers from Tbilisi to the finish. Twenty-three days in a 68 hp sauna.'],
+  [2500,'We never wash the fluid off Gerald. Whatever it turns into by Mongolia, it turns into. Weekly close-ups.'],
   [3000,'All three of us cross the finish line in adult nappies and nothing else. Used ones.'],
   [5000,'Luke’s 35-day underpants are framed and auctioned. The winner gets them unwashed.']
 ];
@@ -458,6 +521,8 @@ document.getElementById('days').textContent=Math.max(0,Math.ceil((leave-new Date
 
 /* supplies */
 const ic={
+  gloves:'<path d="M20 58V30l-6-14q-2-6 3-7t7 5l2 6V8q0-5 4-5t4 5v12V6q0-5 4-5t4 5v16l2-8q1-5 5-4t3 6l-4 20v28Z" fill="#d99a1e" stroke="#3b2314" stroke-width="3" stroke-linejoin="round"/><path d="M30 34q2 8 0 12" stroke="#fbf6ea" stroke-width="4" stroke-linecap="round"/>',
+  scraper:'<path d="M10 14h34l-6 16H16Z" fill="#8fc3d6" stroke="#3b2314" stroke-width="3"/><path d="M27 30v26" stroke="#3b2314" stroke-width="6" stroke-linecap="round"/><path d="M14 14q-4 10 0 22M24 14q0 8 2 12" stroke="#fbf6ea" stroke-width="4" stroke-linecap="round" fill="none"/>',
   nappy:'<path d="M8 18h48v10q-6 22-24 26Q14 50 8 28Z" fill="#fff" stroke="#3b2314" stroke-width="3"/><path d="M8 26q8 2 12 10M56 26q-8 2-12 10" fill="none" stroke="#3b2314" stroke-width="2.5"/><path d="M30 44q2 6 4 0" fill="none" stroke="#9fb83a" stroke-width="2.5"/>',
   cream:'<path d="M12 40l26-26 14 14-26 26Z" fill="#fff" stroke="#3b2314" stroke-width="3"/><path d="M38 14l6-6 12 12-6 6" fill="#d99a1e" stroke="#3b2314" stroke-width="3"/><path d="M12 40q-6 8 0 14" fill="none" stroke="#fbf6ea" stroke-width="5" stroke-linecap="round"/>',
   tree:'<path d="M32 6l14 18h-6l10 14H14l10-14h-6Z" fill="#9fb83a" stroke="#3b2314" stroke-width="3"/><path d="M32 38v18" stroke="#3b2314" stroke-width="3"/><path d="M32 6V0" stroke="#3b2314" stroke-width="2"/>',
@@ -473,13 +538,13 @@ const ic={
 };
 const items=[
   ['nappy','Adult nappies, 30 pack','For Kazakhstan, the ferry and the finish line. Mostly the ferry.',24],
-  ['wipes','Industrial wet wipes','Rated for engines and graffiti. Gerald needs both.',15],
+  ['wipes','Industrial wet wipes','For the white stuff. Rated for engines and graffiti. It dissolved one anyway.',15],
   ['pills','Stopping pills','To cork us up between toilets. The corks will fail.',12],
-  ['salts','Rehydration salts','For everything we lose. From both ends. At once.',10],
+  ['gloves','Rubber gloves, elbow length','For refuelling, the cup holders and the door handles. Especially the door handles.',10],
   ['shovel','A folding trowel','The steppe has no toilets. It has this, wind, and an audience of goats.',18],
   ['cream','Ring cream','6,800 miles on a sweaty 68 hp seat. You do the maths. Then buy two.',9],
-  ['tree','Air fresheners, a forest','Gerald smells like a bin full of warm yoghurt. Forty trees might cover it.',7],
-  ['bucket','A bucket with a lid','For the car. For emergencies. The lid is the important part.',11]
+  ['scraper','An ice scraper','For the windscreen, every morning. It is not ice.',7],
+  ['bucket','A bucket with a lid','Goes under the roof box overnight to catch the drips. It is full by morning. It is warm.',11]
 ];
 document.getElementById('items').innerHTML=items.map(([k,t,d,p])=>`<article class="item"><svg viewBox="0 0 64 64" aria-hidden="true">${ic[k]}</svg><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="row"><span class="pr">${usd(p)}</span><button class="btn dk" type="button" data-soon="supplies">Buy it</button></div></article>`).join('');
 
@@ -489,6 +554,7 @@ const posts=[
   {d:'2026-12-01',t:'The seats are crunchy',b:'We pulled the back seat to fit the jerry cans. Underneath: three socks, a fossilised chip, and more of the white stuff. It had set like glue. We used it to fix the wing mirror.'},
   {d:'2026-12-03',t:'Shakedown run',b:'250 miles, zero breakdowns, one shart. Luke is fine. Luke’s seat is not. The seat is now Exhibit A.'},
   {d:'2026-12-08',t:'Gerald is dripping',b:'We left him outside the parts shop for one hour. When we came back he was dripping. The bonnet. The doors. The roof box. Nobody saw anything. Nobody ever does.'},
+  {d:'2026-12-09',t:'Long drop drill',b:'We practised squatting over a hole in Rashad’s garden. Rashad’s neighbour practised calling the police. Everyone passed.'},
   {d:'2026-12-09',t:'The smell has a name',b:'Rashad calls it “The Visitor”. It arrives every morning at 7. We have checked. It is not coming from Gerald.'}
 ];
 document.getElementById('posts').innerHTML=posts.map(p=>`<article class="post"><svg class="corner" aria-hidden="true"><use href="#splat"/></svg><time datetime="${p.d}">${new Date(p.d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</time><h3>${esc(p.t)}</h3><p>${esc(p.b)}</p></article>`).join('');
@@ -500,7 +566,7 @@ document.querySelectorAll('.band').forEach(b=>{
   for(let i=0;i<(cream?4:5);i++){
     const w=cream?120+rnd()*160:40+rnd()*50,side=i%2?98+rnd()*2:rnd()*2,el=document.createElementNS('http://www.w3.org/2000/svg','svg');
     el.setAttribute('class','deco');el.setAttribute('aria-hidden','true');el.setAttribute('width',w);el.setAttribute('height',cream?w/2:w);
-    el.style.cssText=`left:${cream?rnd()*92+'%':`calc(${side}% - ${w/2}px)`};top:${rnd()*90}%;transform:rotate(${rnd()*360|0}deg);opacity:${cream?.9:1}`;
+    el.style.cssText=`left:${cream?rnd()*92+'%':`calc(${side}% - ${w/2}px)`};top:${rnd()*90}%;transform:rotate(${cream?(rnd()*24-12)|0:rnd()*360|0}deg);opacity:${cream?.7:1}`;
     el.innerHTML=`<use href="#${cream?'smear':'splat'}"/>`;b.prepend(el);
   }
 });
@@ -522,6 +588,21 @@ document.addEventListener('pointerdown',e=>{
   setTimeout(()=>{el.classList.add('fade');setTimeout(()=>el.remove(),1300)},7000);
   if(splats.length>25)splats.shift().remove();
 });
+
+/* drip-o-meter fills as you scroll */
+const meterFill=document.querySelector('#meter i');
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;meterFill.style.height=(h>0?Math.min(100,scrollY/h*100):0)+'%'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+setTimeout(()=>document.getElementById('flood').remove(),3200);
+
+/* mouse leaves a drip trail */
+let lastDrip=0;
+addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const t=performance.now();if(t-lastDrip<90)return;lastDrip=t;
+  const d=document.createElement('span');d.className='trail';d.style.left=(e.pageX-4)+'px';d.style.top=(e.pageY+14)+'px';
+  document.body.append(d);setTimeout(()=>d.remove(),1150);
+},{passive:true});
 
 /* "opens soon" dialog */
 const dlg=document.getElementById('soon'),soonText=document.getElementById('soonText');
